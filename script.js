@@ -247,9 +247,9 @@
       const r = band.getBoundingClientRect();
       const p = Math.max(0, Math.min(1, (pinP('bandPin') - 0.1) / 0.65));
       const w = band.clientWidth;
-      const drawn = Math.max(46, p * (w - 14));
+      const drawn = Math.max(46, p * (w - 52));
       shaft.style.width = drawn.toFixed(1) + 'px';
-      head.style.left = (drawn - 30).toFixed(1) + 'px';
+      head.style.left = (drawn - 26).toFixed(1) + 'px';
     }
     addEventListener('scroll', bandScrub, {passive:true});
     addEventListener('resize', bandScrub);

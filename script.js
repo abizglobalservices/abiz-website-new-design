@@ -126,7 +126,9 @@
     let offsets = [];
     function measure(){
       const br = worksBox.getBoundingClientRect();
-      const cx = br.left + br.width/2, cy = br.top + 300;
+      const q = worksBox.querySelector('.quote-card');
+      let cx = br.left + br.width/2, cy = br.top + 300;
+      if(q){ const qr = q.getBoundingClientRect(); cx = qr.left + qr.width/2; cy = qr.top + qr.height/2; }
       offsets = workCards.map(c=>{
         if(c.classList.contains('quote-card') && c.querySelector('.qtext') && c.textContent.includes('Excellent work')) return { dx: 0, dy: 0 };
         const r = c.getBoundingClientRect();
@@ -136,7 +138,7 @@
     function spread(){
       const br = worksBox.getBoundingClientRect();
       const vh = innerHeight;
-      let p = (vh * 0.5 - br.top) / (vh * 0.4);
+      let p = (vh * 0.34 - br.top) / (vh * 0.3);
       p = Math.max(0, Math.min(1, p));
       p = Math.max(0, Math.min(1, (p - 0.12) / 0.55));
       const e = 1 - Math.pow(1 - p, 3);
@@ -172,7 +174,27 @@
     }, {passive:true});
   }
 
-  // pricing strips are static in the reference: no scroll drift
+  // pricing strips: gentle entrance settle into static reference pose
+  const planEls = [...document.querySelectorAll('.plan')];
+  if(planEls.length){
+    const finals = [{x:0,r:.4},{x:0,r:.8},{x:0,r:-.9}];
+    function planScrub(){
+      const vh = innerHeight;
+      const mobile = innerWidth <= 1000;
+      planEls.forEach((pl,i)=>{
+        const r = pl.getBoundingClientRect();
+        let p = Math.max(0, Math.min(1, (vh * 0.95 - r.top) / (vh * 0.32)));
+        p = 1 - Math.pow(1 - p, 3);
+        const f = finals[i % finals.length];
+        const rot = mobile ? 0 : f.r + (1 - p) * 1.4;
+        pl.style.transform = 'translateY(' + ((1 - p) * 26).toFixed(1) + 'px) rotate(' + rot.toFixed(2) + 'deg)';
+        pl.style.opacity = (0.75 + p * 0.25).toFixed(3);
+      });
+    }
+    addEventListener('scroll', planScrub, {passive:true});
+    addEventListener('resize', planScrub);
+    planScrub();
+  }
   // team: whole row translates left, scroll-scrubbed (reference behavior)
   const teamRow = document.getElementById('teamRow');
   const teamWrapEl = document.getElementById('teamWrap');

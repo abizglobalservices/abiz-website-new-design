@@ -517,3 +517,19 @@ section#team{overflow:hidden}
 
 .work .caption{top:180px}
 .work .cat{margin-top:20px}
+
+/* ===== v5 glitch fixes ===== */
+.ft.reveal,.person.reveal,.cover.reveal{opacity:1;transform:none}
+.plan.reveal{opacity:1}
+.cover .diag svg{overflow:visible}
+@media(max-width:1000px){
+  .ft .from-text::after{top:.62em}
+  .ft .from-text,.ft .to-text{font-size:20px}
+  .team-row{width:1420px;padding-left:20px;padding-right:50px}
+  .team-grid{grid-template-columns:repeat(4,1fr)}
+  .person .avatar{height:150px}
+}
+
+@media(max-width:1000px){
+  .ft .from-text::after{width:100%;left:0}
+}

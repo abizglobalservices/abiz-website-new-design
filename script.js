@@ -15,22 +15,17 @@
   if(burger) burger.addEventListener('click', ()=> menu.classList.toggle('open'));
   if(menu) menu.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=> menu.classList.remove('open')));
 
-  // arrow band content
-  const band = document.getElementById('bandTrack');
-  if(band){
-    const seq = '<span>START YOUR PROJECT</span><span class="bigarr">→</span><span>FREE QUOTATION</span><span class="bigarr">→</span><span>FIXED PRICE</span><span class="bigarr">→</span><span>LAUNCH IN 7 TO 14 DAYS</span><span class="bigarr">→</span>';
-    band.innerHTML = seq + seq;
-  }
 
   // compass ticks
   const ticks = document.getElementById('ticks');
   if(ticks){
+    const bearings = [50, 68, 85, 123, 32, 142];
     let h = '';
-    for(let deg=0; deg<=180; deg+=5){
-      const a = deg*Math.PI/180, big = deg%30===0, r1 = big?124:136, r2 = 148;
-      h += '<line data-a="'+deg+'" x1="'+(160+r1*Math.sin(a))+'" y1="'+(160-r1*Math.cos(a))+'" x2="'+(160+r2*Math.sin(a))+'" y2="'+(160-r2*Math.cos(a))+'" stroke="'+(big?'#087bd0':'rgba(16,20,24,.3)')+'" stroke-width="'+(big?2.6:1)+'"/>';
-    }
-    ticks.innerHTML = h;
+    bearings.forEach(deg=>{
+      const a = deg*Math.PI/180, r1 = 124, r2 = 148;
+      h += '<line data-a="'+deg+'" x1="'+(160+r1*Math.sin(a))+'" y1="'+(160-r1*Math.cos(a))+'" x2="'+(160+r2*Math.sin(a))+'" y2="'+(160-r2*Math.cos(a))+'" stroke="#087bd0" stroke-width="2.6"/>';
+    });
+    ticks.innerHTML = '<line x1="14" y1="160" x2="306" y2="160" stroke="rgba(16,20,24,.25)" stroke-width="1"/>' + h;
   }
 
   // reveal on scroll (also triggers masked lines and from-to rows)
@@ -46,7 +41,33 @@
     tio.observe(tw);
   }
 
-  // services compass: smooth scroll-scrubbed needle
+  // from-to rows: scroll-driven, row by row
+  const ftRows = [...document.querySelectorAll('.ft')];
+  if(ftRows.length){
+    const clamp01 = v => Math.max(0, Math.min(1, v));
+    function ftScrub(){
+      const vh = innerHeight;
+      ftRows.forEach(row=>{
+        const r = row.getBoundingClientRect();
+        const p = clamp01((vh * 0.82 - r.top) / (vh * 0.42));
+        row.style.setProperty('--strike', clamp01(p / 0.5).toFixed(3));
+        row.style.setProperty('--head', clamp01(p / 0.25).toFixed(3));
+        row.style.setProperty('--shaft', clamp01((p - 0.08) / 0.5).toFixed(3));
+        row.style.setProperty('--to', clamp01((p - 0.6) / 0.4).toFixed(3));
+      });
+    }
+    addEventListener('scroll', ftScrub, {passive:true});
+    addEventListener('resize', ftScrub);
+    ftScrub();
+  }
+  // service glyphs mirror compass bearings
+  (function(){
+    const bFromH = [40, 22, 5, -33, 58, -52];
+    document.querySelectorAll('.svc .glyph').forEach((g,i)=>{
+      g.style.transform = 'rotate(' + (45 - bFromH[i % bFromH.length]) + 'deg)';
+    });
+  })();
+  // services compass: stepped bearings, eased rotation
   const rows = [...document.querySelectorAll('.svc')];
   const needle = document.getElementById('needle');
   if(rows.length && needle){
@@ -69,19 +90,27 @@
       const total = rect.height + (start - end);
       let p = (start - rect.top) / total;
       p = Math.max(0, Math.min(1, p));
-      targetRot = 12 + p * 156;
-      const idx = Math.min(rows.length - 1, Math.floor(p * rows.length));
+      const bearings = [50, 68, 85, 123, 32, 142];
+      let idx = 0;
+      rows.forEach((row,i)=>{ if(row.getBoundingClientRect().top <= innerHeight * 0.55) idx = i; });
+      targetRot = bearings[idx];
       setActive(idx);
     }
-    const tickEls = ticks ? [...ticks.querySelectorAll('line')] : [];
+    const tickEls = ticks ? [...ticks.querySelectorAll('line[data-a]')] : [];
     (function loop(){
-      curRot += (targetRot - curRot) * 0.08;
+      curRot += (targetRot - curRot) * 0.14;
       needle.style.transform = 'rotate(' + curRot.toFixed(2) + 'deg)';
       let bestT = null, bestD = 1e9;
       tickEls.forEach(t=>{ const dd = Math.abs(+t.dataset.a - curRot); if(dd < bestD){ bestD = dd; bestT = t; } });
       tickEls.forEach(t=>{
-        if(t === bestT){ t.setAttribute('stroke', '#46ecff'); t.setAttribute('stroke-width', '4'); }
-        else { const big = +t.dataset.a % 30 === 0; t.setAttribute('stroke', big ? '#087bd0' : 'rgba(16,20,24,.3)'); t.setAttribute('stroke-width', big ? '2.6' : '1'); }
+        const a = +t.dataset.a * Math.PI/180;
+        if(t === bestT){
+          t.setAttribute('stroke', '#46ecff'); t.setAttribute('stroke-width', '4.5');
+          t.setAttribute('x1', 160 + 110*Math.sin(a)); t.setAttribute('y1', 160 - 110*Math.cos(a));
+        } else {
+          t.setAttribute('stroke', '#087bd0'); t.setAttribute('stroke-width', '2.6');
+          t.setAttribute('x1', 160 + 124*Math.sin(a)); t.setAttribute('y1', 160 - 124*Math.cos(a));
+        }
       });
       requestAnimationFrame(loop);
     })();
@@ -97,22 +126,26 @@
     let offsets = [];
     function measure(){
       const br = worksBox.getBoundingClientRect();
-      const cx = br.left + br.width/2, cy = br.top + br.height/2;
+      const cx = br.left + br.width/2, cy = br.top + 300;
       offsets = workCards.map(c=>{
+        if(c.classList.contains('quote-card') && c.querySelector('.qtext') && c.textContent.includes('Excellent work')) return { dx: 0, dy: 0 };
         const r = c.getBoundingClientRect();
-        return { dx: (cx - (r.left + r.width/2)) * 0.62, dy: (cy - (r.top + r.height/2)) * 0.62 };
+        return { dx: (cx - (r.left + r.width/2)) * 0.9, dy: (cy - (r.top + r.height/2)) * 0.9 };
       });
     }
     function spread(){
       const br = worksBox.getBoundingClientRect();
       const vh = innerHeight;
-      let p = (vh * 0.95 - br.top) / (vh * 0.75);
+      let p = (vh * 0.5 - br.top) / (vh * 0.4);
       p = Math.max(0, Math.min(1, p));
+      p = Math.max(0, Math.min(1, (p - 0.12) / 0.55));
+      const e = 1 - Math.pow(1 - p, 3);
+      p = e + Math.sin(p * Math.PI) * 0.04 * p;
       workCards.forEach((c,i)=>{
         if(c.dataset.tilting) return;
         const o = offsets[i] || {dx:0, dy:0};
         const rot = parseFloat(c.dataset.rot || 0);
-        c.style.transform = 'translate(' + ((1-p)*o.dx).toFixed(1) + 'px,' + ((1-p)*o.dy).toFixed(1) + 'px) rotate(' + (rot + (1-p)*rot*2.2).toFixed(2) + 'deg)';
+        c.style.transform = 'translate(' + ((1-p)*o.dx).toFixed(1) + 'px,' + ((1-p)*o.dy).toFixed(1) + 'px) rotate(' + (rot + (1-p)*(rot*2.2 + (i-4)*3.5)).toFixed(2) + 'deg)';
       });
     }
     measure();
@@ -139,6 +172,58 @@
     }, {passive:true});
   }
 
+  // pricing strips are static in the reference: no scroll drift
+  // team: whole row translates left, scroll-scrubbed (reference behavior)
+  const teamRow = document.getElementById('teamRow');
+  const teamWrapEl = document.getElementById('teamWrap');
+  if(teamRow && teamWrapEl){
+    function teamScrub(){
+      const vh = innerHeight;
+      const r = teamWrapEl.getBoundingClientRect();
+      const travel = Math.max(0, teamRow.scrollWidth - teamWrapEl.clientWidth);
+      const p = Math.max(0, Math.min(1, (vh * 0.62 - r.top) / (vh * 0.55)));
+      teamRow.style.transform = 'translateX(' + (-p * travel).toFixed(1) + 'px)';
+    }
+    addEventListener('scroll', teamScrub, {passive:true});
+    addEventListener('resize', teamScrub);
+    teamScrub();
+  }
+  // how we work arrow: broken fragments join with scroll
+  const frags = [...document.querySelectorAll('.frag')];
+  if(frags.length){
+    const cover = document.querySelector('.diag') || document.querySelector('.cover');
+    function fragScrub(){
+      const vh = innerHeight;
+      const r = cover.getBoundingClientRect();
+      let p = Math.max(0, Math.min(1, (vh * 0.8 - r.top) / (vh * 0.45)));
+      p = 1 - Math.pow(1 - p, 3);
+      frags.forEach(f=>{
+        const dx = +f.dataset.dx, dy = +f.dataset.dy, rot = +f.dataset.r;
+        f.setAttribute('transform', 'translate(' + (dx * (1-p)).toFixed(1) + ' ' + (dy * (1-p)).toFixed(1) + ') rotate(' + (rot * (1-p)).toFixed(2) + ' 100 100)');
+      });
+    }
+    addEventListener('scroll', fragScrub, {passive:true});
+    addEventListener('resize', fragScrub);
+    fragScrub();
+  }
+  // contact arrow band: scroll-scrubbed draw
+  const band = document.getElementById('arrowBand');
+  if(band){
+    const shaft = document.getElementById('bandShaft');
+    const head = document.getElementById('bandHead');
+    function bandScrub(){
+      const vh = innerHeight;
+      const r = band.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, (vh * 0.85 - r.top) / (vh * 0.5)));
+      const w = band.clientWidth;
+      const drawn = Math.max(46, p * (w - 14));
+      shaft.style.width = drawn.toFixed(1) + 'px';
+      head.style.left = (drawn - 30).toFixed(1) + 'px';
+    }
+    addEventListener('scroll', bandScrub, {passive:true});
+    addEventListener('resize', bandScrub);
+    bandScrub();
+  }
   // faq accordion
   document.querySelectorAll('.faq button').forEach(btn=>{
     btn.addEventListener('click', ()=>{

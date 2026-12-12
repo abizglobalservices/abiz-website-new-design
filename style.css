@@ -594,3 +594,8 @@ section#team.pin-section{overflow:visible}
 footer{padding-top:70px}
 
 .giant{font-size:min(31vw,360px);line-height:.8;letter-spacing:.01em;margin:10px 0 -.14em}
+
+.giant{width:100vw;margin-left:calc(50% - 50vw);text-align:center;font-size:33vw;line-height:.78;letter-spacing:0;margin-top:6px;margin-bottom:-.16em}
+
+.band-head{width:78px;height:96px;transform:translate(-20px,-50%);clip-path:polygon(0 0,100% 50%,0 100%,38% 50%)}
+.band-shaft{height:30px}

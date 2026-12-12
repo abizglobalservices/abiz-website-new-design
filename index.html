@@ -3,300 +3,151 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ABIZ Global Services | Web Development, AI Automation &amp; SEO in Pakistan</title>
+<title>ABIZ Global Services | Web Development, AI Automation &amp; SEO</title>
 <meta name="description" content="ABIZ Global Services builds websites, e-commerce stores, AI automation and SEO growth systems for businesses in Pakistan, UAE and USA. Rated 4.4 on Trustpilot.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --navy:#050b16; --navy2:#0a1526; --ink:#0b1220; --blue:#087bd0; --cyan:#46ecff;
-    --paper:#f6f9fc; --line:rgba(11,18,32,.14); --line-dark:rgba(255,255,255,.14);
-    --muted:#5b6b7f; --muted-dark:#9db4cc;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{font-family:'Inter',Arial,sans-serif;color:var(--ink);background:var(--paper);overflow-x:hidden}
-  ::selection{background:var(--cyan);color:var(--navy)}
-  .wrap{max-width:1240px;margin:0 auto;padding:0 6vw}
-  .label{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--blue);font-weight:700}
-  .label.on-dark{color:var(--cyan)}
-  h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:500}
-  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-  .reveal.in{opacity:1;transform:none}
-
-  /* header */
-  header{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .35s,box-shadow .35s}
-  header.scrolled{background:rgba(5,11,22,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line-dark)}
-  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 6vw;max-width:1400px;margin:0 auto}
-  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-  .brand img{height:38px;width:auto;display:block}
-  .brand .bname{color:#fff;font-weight:700;letter-spacing:.18em;font-size:15px}
-  .brand .bsub{color:var(--cyan);font-size:9px;letter-spacing:.34em}
-  nav.menu{display:flex;gap:30px;align-items:center}
-  nav.menu a{color:#dbe7f4;text-decoration:none;font-size:12px;letter-spacing:.22em;font-weight:600;position:relative;padding:6px 0}
-  nav.menu a::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--cyan);transition:width .3s}
-  nav.menu a:hover::after{width:100%}
-  .btn{display:inline-block;padding:13px 30px;text-indent:.24em;border-radius:999px;font-size:12px;letter-spacing:.24em;font-weight:700;text-decoration:none;transition:transform .25s,background .25s,color .25s;cursor:pointer;border:1px solid transparent}
-  .btn:hover{transform:translateY(-2px)}
-  .btn-cyan{background:var(--cyan);color:var(--navy)}
-  .btn-blue{background:var(--blue);color:#fff}
-  .btn-ghost{border-color:rgba(255,255,255,.4);color:#fff;background:transparent}
-  .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
-  .burger{display:none;background:none;border:none;color:#fff;font-size:26px;cursor:pointer}
-
-  /* hero */
-  .hero{background:radial-gradient(1100px 640px at 78% 8%,rgba(8,123,208,.35),transparent 60%),radial-gradient(800px 500px at 8% 90%,rgba(70,236,255,.14),transparent 60%),linear-gradient(180deg,#071224 0%,var(--navy) 100%);color:#fff;padding:170px 0 90px;position:relative}
-  .hero h1{font-size:clamp(42px,7.2vw,92px);line-height:1.04;max-width:900px;margin-top:22px}
-  .hero h1 em{font-style:italic;color:var(--cyan)}
-  .hero p.lead{margin-top:26px;font-size:17px;line-height:1.75;color:var(--muted-dark);max-width:620px}
-  .hero .statsline{margin-top:34px;padding-top:22px;border-top:1px solid var(--line-dark);font-size:13px;letter-spacing:.14em;color:#cfe2f2}
-  .hero .statsline b{color:var(--cyan)}
-  .hero .cta-row{margin-top:36px;display:flex;gap:16px;flex-wrap:wrap}
-  .counters{margin-top:70px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line-dark)}
-  .counter{padding:26px 18px 6px;border-left:1px solid var(--line-dark)}
-  .counter:first-child{border-left:none;padding-left:0}
-  .counter .num{font-family:'Fraunces',serif;font-size:clamp(34px,4.4vw,54px);color:#fff}
-  .counter .num span{color:var(--cyan)}
-  .counter .cap{margin-top:6px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted-dark)}
-
-  /* marquee */
-  .marquee{background:var(--blue);color:#fff;overflow:hidden;padding:14px 0;white-space:nowrap}
-  .marquee .track{display:inline-block;animation:scroll 26s linear infinite;font-size:13px;letter-spacing:.3em;font-weight:700}
-  .marquee .track span{margin:0 26px}
-  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-  section{padding:100px 0}
-  .sec-head{max-width:760px}
-  .sec-head h2{font-size:clamp(32px,4.6vw,56px);line-height:1.12;margin-top:16px}
-  .sec-head p{margin-top:18px;color:var(--muted);line-height:1.75;font-size:16px}
-
-  /* services (signals style) */
-  .svc-list{margin-top:56px;border-top:1px solid var(--line)}
-  .svc{display:grid;grid-template-columns:64px 1fr 1.2fr 44px;gap:22px;align-items:start;padding:30px 6px;border-bottom:1px solid var(--line);transition:background .3s;cursor:default}
-  .svc:hover{background:#fff}
-  .svc .no{font-family:'Fraunces',serif;font-size:22px;color:var(--blue)}
-  .svc .tag{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--blue);font-weight:700}
-  .svc h3{font-size:clamp(22px,2.6vw,30px);margin-top:8px}
-  .svc p{color:var(--muted);line-height:1.7;font-size:15px;padding-top:4px}
-  .svc .arrow{font-size:24px;color:var(--blue);transition:transform .45s cubic-bezier(.2,.8,.2,1);text-align:center;padding-top:6px}
-  .svc.active .arrow{transform:rotate(45deg)}
-  .svc.active h3{color:var(--blue)}
-
-  /* about / from-to */
-  .about{background:var(--navy);color:#fff}
-  .about .sec-head p{color:var(--muted-dark)}
-  .ft-list{margin-top:54px;border-top:1px solid var(--line-dark)}
-  .ft{display:grid;grid-template-columns:1fr 60px 1fr;gap:18px;align-items:center;padding:24px 4px;border-bottom:1px solid var(--line-dark)}
-  .ft .from{color:var(--muted-dark);font-size:15px}
-  .ft .from small{display:block;font-size:10px;letter-spacing:.28em;text-transform:uppercase;margin-bottom:6px;color:#6f87a3}
-  .ft .to{font-size:17px}
-  .ft .to small{display:block;font-size:10px;letter-spacing:.28em;text-transform:uppercase;margin-bottom:6px;color:var(--cyan)}
-  .ft .arr{font-family:'Fraunces',serif;font-size:26px;color:var(--cyan);text-align:center}
-  .ft .why{grid-column:1/-1;color:var(--muted-dark);font-size:14px;line-height:1.7;max-width:760px}
-
-  /* portfolio */
-  .quote{margin-top:50px;font-family:'Fraunces',serif;font-size:clamp(22px,3vw,32px);line-height:1.4;max-width:840px}
-  .quote .who{font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--blue);margin-top:16px}
-  .works{margin-top:54px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .work{border-radius:16px;overflow:hidden;background:var(--navy2);color:#fff;transition:transform .35s}
-  .work:hover{transform:translateY(-6px)}
-  .work .thumb{height:170px;display:flex;align-items:flex-end;padding:18px;background:linear-gradient(140deg,#0a2a4d,#087bd0 60%,#46ecff 130%)}
-  .work:nth-child(2) .thumb{background:linear-gradient(140deg,#0b1e3a,#0a4d8f 55%,#087bd0 120%)}
-  .work:nth-child(3) .thumb{background:linear-gradient(140deg,#06283d,#0e7c86 60%,#46ecff 140%)}
-  .work:nth-child(4) .thumb{background:linear-gradient(140deg,#101d33,#1d4ed8 60%,#46ecff 140%)}
-  .work:nth-child(5) .thumb{background:linear-gradient(140deg,#0a2a4d,#0369a1 55%,#38bdf8 130%)}
-  .work:nth-child(6) .thumb{background:linear-gradient(140deg,#071a2e,#155e75 60%,#46ecff 140%)}
-  .work .thumb .dom{font-family:'Fraunces',serif;font-size:21px}
-  .work .meta{padding:18px}
-  .work .meta .cat{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--cyan)}
-  .work .meta p{margin-top:8px;color:var(--muted-dark);font-size:14px;line-height:1.65}
-
-  /* pricing */
-  .pricing{background:#fff}
-  .plans{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  .plan{border:1px solid var(--line);border-radius:20px;padding:34px 30px;background:var(--paper);transition:transform .3s,box-shadow .3s;position:relative}
-  .plan:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(8,123,208,.14)}
-  .plan.hot{background:var(--navy);color:#fff;border-color:var(--navy)}
-  .plan .badge{position:absolute;top:-13px;left:28px;background:var(--cyan);color:var(--navy);font-size:10px;letter-spacing:.24em;font-weight:700;padding:6px 14px;border-radius:999px}
-  .plan h3{font-size:26px}
-  .plan .term{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--blue);margin-top:8px;font-weight:700}
-  .plan.hot .term{color:var(--cyan)}
-  .plan .price{margin-top:20px;font-family:'Fraunces',serif;font-size:52px}
-  .plan .price small{font-size:15px;font-family:'Inter',sans-serif;color:var(--muted)}
-  .plan.hot .price small{color:var(--muted-dark)}
-  .plan ul{list-style:none;margin-top:24px}
-  .plan li{padding:9px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-  .plan.hot li{border-color:var(--line-dark);color:var(--muted-dark)}
-  .plan li::before{content:'✓ ';color:var(--blue);font-weight:700}
-  .plan.hot li::before{color:var(--cyan)}
-  .plan .btn{margin-top:26px;width:100%;text-align:center}
-  .pricing .note{margin-top:26px;color:var(--muted);font-size:14px;text-align:center}
-
-  /* team */
-  .team-grid{margin-top:54px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-  .person{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 24px;transition:transform .3s}
-  .person:hover{transform:translateY(-5px)}
-  .person .avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(140deg,var(--blue),var(--cyan));display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Fraunces',serif;font-size:24px}
-  .person h3{font-size:21px;margin-top:18px}
-  .person .role{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--blue);margin-top:6px;font-weight:700}
-  .person p{margin-top:12px;color:var(--muted);font-size:14px;line-height:1.7}
-
-  /* process chapters */
-  .process{background:var(--navy);color:#fff}
-  .chapters{margin-top:50px;border-top:1px solid var(--line-dark)}
-  .chapter{display:grid;grid-template-columns:70px 1fr 1.3fr;gap:20px;padding:22px 4px;border-bottom:1px solid var(--line-dark);align-items:baseline}
-  .chapter .cno{font-family:'Fraunces',serif;color:var(--cyan);font-size:20px}
-  .chapter h3{font-size:21px}
-  .chapter p{color:var(--muted-dark);font-size:14px;line-height:1.7}
-
-  /* reviews */
-  .reviews-grid{margin-top:54px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .review{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
-  .review .stars{color:#f5a623;letter-spacing:3px;font-size:15px}
-  .review p{margin-top:14px;line-height:1.7;font-size:15px}
-  .review .rwho{margin-top:16px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-  .review .rwho b{color:var(--ink)}
-  .tp-strip{margin-top:30px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted)}
-  .tp-strip .score{font-family:'Fraunces',serif;font-size:30px;color:var(--ink)}
-
-  /* faq */
-  .faq-list{margin-top:50px;border-top:1px solid var(--line)}
-  .faq{border-bottom:1px solid var(--line)}
-  .faq button{width:100%;background:none;border:none;text-align:left;padding:24px 4px;font-family:'Fraunces',serif;font-size:20px;cursor:pointer;display:flex;justify-content:space-between;gap:20px;color:var(--ink)}
-  .faq .plus{color:var(--blue);font-size:24px;transition:transform .3s}
-  .faq.open .plus{transform:rotate(45deg)}
-  .faq .ans{max-height:0;overflow:hidden;transition:max-height .45s ease}
-  .faq .ans p{padding:0 4px 24px;color:var(--muted);line-height:1.75;max-width:800px}
-
-  /* contact + footer */
-  .contact{background:radial-gradient(900px 500px at 85% 0%,rgba(8,123,208,.4),transparent 60%),var(--navy);color:#fff;text-align:center}
-  .contact h2{font-size:clamp(34px,5vw,60px);margin-top:16px}
-  .contact p{color:var(--muted-dark);margin:20px auto 0;max-width:560px;line-height:1.75}
-  .contact .cta-row{margin-top:34px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
-  footer{background:var(--navy);color:var(--muted-dark);border-top:1px solid var(--line-dark);padding:60px 0 34px}
-  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
-  footer h4{color:#fff;font-size:12px;letter-spacing:.26em;text-transform:uppercase;margin-bottom:16px}
-  footer a{color:var(--muted-dark);text-decoration:none;display:block;padding:5px 0;font-size:14px}
-  footer a:hover{color:var(--cyan)}
-  .foot-bottom{margin-top:44px;padding-top:22px;border-top:1px solid var(--line-dark);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;letter-spacing:.1em}
-  .wa-float{position:fixed;right:20px;bottom:20px;z-index:70;background:#25d366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.35)}
-
-  @media(max-width:960px){
-    nav.menu{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(5,11,22,.97);flex-direction:column;padding:22px 6vw;gap:18px;align-items:flex-start}
-    nav.menu.open{display:flex}
-    .burger{display:block}
-    .counters{grid-template-columns:repeat(2,1fr)}
-    .counter{border-left:none;padding-left:0}
-    .svc{grid-template-columns:44px 1fr 30px}
-    .svc p{grid-column:2/3}
-    .works,.plans,.reviews-grid{grid-template-columns:1fr}
-    .team-grid{grid-template-columns:1fr 1fr}
-    .chapter{grid-template-columns:50px 1fr}
-    .chapter p{grid-column:2/3}
-    .foot-grid{grid-template-columns:1fr 1fr}
-    .ft{grid-template-columns:1fr 40px 1fr}
-  }
-  @media(max-width:560px){ .team-grid{grid-template-columns:1fr} .foot-grid{grid-template-columns:1fr} }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header id="header">
   <div class="nav">
-    <a class="brand" href="#home">
+    <a class="brand" href="./">
       <img src="abiz-mark.png" alt="ABIZ Global Services">
       <span><span class="bname">ABIZ</span><br><span class="bsub">GLOBAL SERVICES</span></span>
     </a>
     <nav class="menu" id="menu">
-      <a href="#home">HOME</a>
-      <a href="#services">SERVICES</a>
-      <a href="#about">ABOUT</a>
-      <a href="#portfolio">PORTFOLIO</a>
-      <a href="#blog">BLOG</a>
-      <a href="#contact">CONTACT</a>
-      <a href="#faqs">FAQS</a>
-      <a class="btn btn-cyan" href="https://wa.me/923185802098?text=Assalamualaikum%20bhai%2C%20mujhe%20website%20ke%20liye%20free%20quote%20chahiye" target="_blank" rel="noopener">GET A QUOTE</a>
+      <a href="./" class="current">HOME</a>
+      <a href="our-services/">SERVICES</a>
+      <a href="about-us/">ABOUT</a>
+      <a href="our-portfolio/">PORTFOLIO</a>
+      <a href="blog/">BLOG</a>
+      <a href="contact/">CONTACT</a>
+      <a href="frequently-asked-questions/">FAQS</a>
     </nav>
+    <div class="head-badge"><a class="btn btn-solid" href="contact/">FREE QUOTE</a></div>
     <button class="burger" id="burger" aria-label="Menu">☰</button>
   </div>
 </header>
 
-<!-- HOME -->
+<!-- HERO -->
 <section class="hero" id="home">
   <div class="wrap">
-    <div class="label on-dark reveal">ABIZ GLOBAL SERVICES · WEB · AI · SEO</div>
-    <h1 class="reveal">Grow Your Business<br>With <em>Digital Strategy</em></h1>
-    <p class="lead reveal">We deliver problem-solving digital solutions and finest finishing products for your business, today and in the future. Websites, e-commerce stores, AI automation and SEO growth, all under one roof.</p>
-    <div class="statsline reveal">Rated <b>4.4 on Trustpilot</b> · 10 five-star reviews · Clients in Pakistan, UAE &amp; USA</div>
-    <div class="cta-row reveal">
-      <a class="btn btn-cyan" href="https://wa.me/923185802098?text=Assalamualaikum%20bhai%2C%20mujhe%20website%20ke%20liye%20free%20quote%20chahiye" target="_blank" rel="noopener">GET A FREE QUOTE</a>
-      <a class="btn btn-ghost" href="#portfolio">SEE OUR WORK</a>
-    </div>
-    <div class="counters reveal">
-      <div class="counter"><div class="num"><span data-count="46">0</span><span>+</span></div><div class="cap">Websites Delivered</div></div>
-      <div class="counter"><div class="num"><span data-count="10">0</span></div><div class="cap">Trustpilot Reviews</div></div>
-      <div class="counter"><div class="num">4.4<span>★</span></div><div class="cap">TrustScore Rating</div></div>
-      <div class="counter"><div class="num"><span data-count="6">0</span></div><div class="cap">Core Services</div></div>
+    <div class="hero-grid">
+      <div class="hero-arrow" aria-hidden="true">
+        <div class="arr-wrap">
+          <svg viewBox="0 0 60 560" fill="none">
+            <defs>
+              <linearGradient id="arrgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#087bd0"/><stop offset="1" stop-color="#46ecff"/></linearGradient>
+              <pattern id="stipple" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="rgba(255,255,255,.55)"/></pattern>
+            </defs>
+            <path d="M24 0 H36 V462 L54 462 L30 540 L6 462 L24 462 Z" fill="url(#arrgrad)"/>
+            <path d="M24 0 H36 V462 L54 462 L30 540 L6 462 L24 462 Z" fill="url(#stipple)"/>
+          </svg>
+        </div>
+      </div>
+      <div class="hero-text">
+        <div class="label reveal">ABIZ Global Services · Web · AI · SEO</div>
+        <h1>
+          <span class="mask"><span>Grow Your</span></span>
+          <span class="mask d1"><span>Business With</span></span>
+          <span class="mask d2"><span><em>Digital Strategy</em></span></span>
+        </h1>
+        <div class="hero-sub">
+          <p class="reveal">We deliver problem-solving digital solutions and finest finishing products for your business, today and in the future. Websites, e-commerce stores, AI automation and SEO growth, all under one roof.</p>
+          <div class="cta-row reveal">
+            <a class="btn btn-solid" href="contact/">GET A FREE QUOTE →</a>
+            <a class="btn" href="our-portfolio/">SEE OUR WORK →</a>
+          </div>
+        </div>
+        <div class="hero-trust reveal">
+          <span>Rated <b>4.4 on Trustpilot</b></span><span class="dot">✦</span>
+          <span><b>10</b> five-star reviews</span><span class="dot">✦</span>
+          <span>Clients in <b>Pakistan, UAE &amp; USA</b></span><span class="dot">✦</span>
+          <span>Websites live in <b>7 to 14 days</b></span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
-
-<div class="marquee"><div class="track" id="marquee"></div></div>
 
 <!-- SERVICES -->
-<section id="services">
+<section id="services" style="padding-top:40px">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="label">Our Services</div>
-      <h2>Six services. One goal: your growth.</h2>
-      <p>Every service carries a simple promise: fixed price agreed before we start, daily updates while we build, and free support after launch.</p>
+      <div><div class="label">Our Services</div><h2>Six services.<br>One goal: your growth.</h2></div>
+      <div class="read-block"><div class="read-big">SEE THE <b>GROWTH</b></div><p>Every service carries a simple promise: fixed price agreed before we start, daily updates while we build, and free support after launch. Scroll, and the compass follows the service in front of you.</p></div>
     </div>
-    <div class="svc-list" id="svcList">
-      <div class="svc reveal"><div class="no">01</div><div><div class="tag">Most Demanded</div><h3>Custom Web Development</h3></div><p>Fast, mobile-first business websites with contact forms, maps, WhatsApp ordering and Google indexing setup. Most sites launch in 7 to 14 days.</p><div class="arrow">↗</div></div>
-      <div class="svc reveal"><div class="no">02</div><div><div class="tag">Fast Growing</div><h3>E-Commerce Stores</h3></div><p>Complete online stores with product uploads, payment gateway setup, cash on delivery and WhatsApp checkout, built to turn visitors into orders.</p><div class="arrow">↗</div></div>
-      <div class="svc reveal"><div class="no">03</div><div><div class="tag">Rising Fast</div><h3>AI &amp; Business Automation</h3></div><p>AI chatbots, email automation and smart workflows that answer customers, follow up leads and save your team hours every week.</p><div class="arrow">↗</div></div>
-      <div class="svc reveal"><div class="no">04</div><div><div class="tag">Long-Term Growth</div><h3>SEO &amp; Digital Growth</h3></div><p>Technical SEO, speed and security optimization, sitemaps and content structure that help Google find, trust and rank your business.</p><div class="arrow">↗</div></div>
-      <div class="svc reveal"><div class="no">05</div><div><div class="tag">Brand First</div><h3>Brand Identity Design</h3></div><p>Logos and complete brand identity that make your business look established from day one, across your website, social media and print.</p><div class="arrow">↗</div></div>
-      <div class="svc reveal"><div class="no">06</div><div><div class="tag">Monthly Plans</div><h3>Social Media Marketing</h3></div><p>Monthly content, reels and ad campaigns on Facebook, Instagram, TikTok and YouTube that feed real leads straight to your WhatsApp.</p><div class="arrow">↗</div></div>
+    <div class="svc-layout">
+      <div class="compass-box" aria-hidden="true">
+        <svg viewBox="0 0 320 320">
+          <defs>
+            <linearGradient id="needlegrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46ecff"/><stop offset="1" stop-color="#087bd0"/></linearGradient>
+            <pattern id="ndots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="1.1" fill="rgba(255,255,255,.6)"/></pattern>
+          </defs>
+          <circle cx="160" cy="160" r="148" fill="none" stroke="rgba(16,20,24,.25)" stroke-width="1.5"/>
+          <circle cx="160" cy="160" r="112" fill="none" stroke="rgba(16,20,24,.14)" stroke-width="1"/>
+          <g id="ticks"></g>
+          <g id="needle">
+            <path d="M160 26 L176 160 L160 178 L144 160 Z" fill="url(#needlegrad)"/>
+            <path d="M160 26 L176 160 L160 178 L144 160 Z" fill="url(#ndots)"/>
+            <path d="M160 294 L148 176 L172 176 Z" fill="#b7bcc2"/>
+          </g>
+          <circle cx="160" cy="160" r="11" fill="#46ecff" stroke="#087bd0" stroke-width="2"/>
+          <text x="160" y="20" text-anchor="middle" font-family="Oswald" font-size="13" fill="#087bd0">N</text>
+        </svg>
+        <div class="compass-now"><span id="compassCount">01 / 06</span><b id="compassName">Custom Web Development</b></div>
+      </div>
+      <div class="svc-list" id="svcList">
+        <div class="svc reveal" data-name="Custom Web Development"><div class="tag"><span class="glyph">↗</span>01 · Most Demanded</div><h3>Custom Web Development</h3><p>Fast, mobile-first business websites with contact forms, maps, WhatsApp ordering and Google indexing setup. Most sites launch in 7 to 14 days.</p><ul class="svc-points"><li>Mobile responsive design</li><li>Contact form and map integration</li><li>Google indexing setup</li></ul></div>
+        <div class="svc reveal" data-name="E-Commerce Stores"><div class="tag"><span class="glyph">↗</span>02 · Fast Growing</div><h3>E-Commerce Stores</h3><p>Complete online stores with product uploads, payment gateway setup, cash on delivery and WhatsApp checkout, built to turn visitors into orders.</p><ul class="svc-points"><li>Product uploads and variations</li><li>Payment gateway and COD setup</li><li>WhatsApp checkout</li></ul></div>
+        <div class="svc reveal" data-name="AI &amp; Business Automation"><div class="tag"><span class="glyph">↗</span>03 · Rising Fast</div><h3>AI &amp; Business Automation</h3><p>AI chatbots, email automation and smart workflows that answer customers, follow up leads and save your team hours every week.</p><ul class="svc-points"><li>AI chatbot integration</li><li>Email automation setup</li><li>Lead follow-up workflows</li></ul></div>
+        <div class="svc reveal" data-name="SEO &amp; Digital Growth"><div class="tag"><span class="glyph">↗</span>04 · Long-Term Growth</div><h3>SEO &amp; Digital Growth</h3><p>Technical SEO, speed and security optimization, sitemaps and content structure that help Google find, trust and rank your business.</p><ul class="svc-points"><li>Technical SEO and sitemaps</li><li>Speed and security optimization</li><li>Google Business Profile setup</li></ul></div>
+        <div class="svc reveal" data-name="Brand Identity Design"><div class="tag"><span class="glyph">↗</span>05 · Brand First</div><h3>Brand Identity Design</h3><p>Logos and complete brand identity that make your business look established from day one, across your website, social media and print.</p><ul class="svc-points"><li>Logo design</li><li>Brand colors and typography</li><li>Social media kit</li></ul></div>
+        <div class="svc reveal" data-name="Social Media Marketing"><div class="tag"><span class="glyph">↗</span>06 · Monthly Plans</div><h3>Social Media Marketing</h3><p>Monthly content, reels and ad campaigns on Facebook, Instagram, TikTok and YouTube that feed real leads straight to your WhatsApp.</p><ul class="svc-points"><li>Monthly posts and reels</li><li>Ad campaigns for leads</li><li>WhatsApp lead routing</li></ul></div>
+      </div>
     </div>
+    <div class="sec-link reveal"><a class="btn" href="our-services/">EXPLORE ALL SERVICES</a></div>
   </div>
 </section>
 
-<!-- ABOUT -->
-<section class="about" id="about">
+<!-- ABOUT / FROM-TO -->
+<section id="about" style="padding-top:40px">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="label on-dark">About ABIZ</div>
-      <h2>What businesses settle for, and what we deliver instead.</h2>
-      <p>ABIZ Global Services is a full-service digital agency. We build, brand and grow businesses online, with one honest rule: the price and the work are agreed in writing before anything starts.</p>
+      <div><div class="label">About ABIZ</div><h2>What businesses<br>settle for, and<br>what we deliver<br>instead.</h2></div>
+      <p class="intro">ABIZ Global Services is a full-service digital agency. We build, brand and grow businesses online, with one honest rule: the price and the work are agreed in writing before anything starts.</p>
     </div>
     <div class="ft-list">
-      <div class="ft reveal"><div class="from"><small>From</small>A website that just exists</div><div class="arr">→</div><div class="to"><small>To</small>A website that brings customers</div><div class="why">Every page is built around one action: call, WhatsApp message or order. Design serves the sale, not the other way round.</div></div>
-      <div class="ft reveal"><div class="from"><small>From</small>Weeks of waiting, no updates</div><div class="arr">→</div><div class="to"><small>To</small>Launch in 7 to 14 days</div><div class="why">You see progress as it happens and approve each stage before we move to the next. No silence, no surprises.</div></div>
-      <div class="ft reveal"><div class="from"><small>From</small>Hidden charges at the end</div><div class="arr">→</div><div class="to"><small>To</small>Fixed price, agreed first</div><div class="why">Our clients say it themselves: reasonable price, quality service, no hidden charges. The quotation you approve is the price you pay.</div></div>
-      <div class="ft reveal"><div class="from"><small>From</small>No support after delivery</div><div class="arr">→</div><div class="to"><small>To</small>Free support included</div><div class="why">Every plan includes free support months, and our team answers on WhatsApp when you need a change, a fix or honest advice.</div></div>
-      <div class="ft reveal"><div class="from"><small>From</small>Visitors who leave</div><div class="arr">→</div><div class="to"><small>To</small>Speed &amp; SEO that keep them</div><div class="why">Fast loading, mobile-first design and proper Google indexing from day one, so the customers who find you stay and buy.</div></div>
+      <div class="ft reveal"><div><small>From</small><span class="from-text">A website that just exists</span></div><div class="arr"><span class="shaft"></span><span class="head"></span></div><div class="to"><small>To</small><span class="to-text">A website that brings customers</span></div><div class="why">Every page is built around one action: call, WhatsApp message or order. Design serves the sale, not the other way round.</div></div>
+      <div class="ft reveal"><div><small>From</small><span class="from-text">Weeks of waiting, no updates</span></div><div class="arr"><span class="shaft"></span><span class="head"></span></div><div class="to"><small>To</small><span class="to-text">Launch in 7 to 14 days</span></div><div class="why">You see progress as it happens and approve each stage before we move to the next. No silence, no surprises.</div></div>
+      <div class="ft reveal"><div><small>From</small><span class="from-text">Hidden charges at the end</span></div><div class="arr"><span class="shaft"></span><span class="head"></span></div><div class="to"><small>To</small><span class="to-text">Fixed price, agreed first</span></div><div class="why">Our clients say it themselves: reasonable price, quality service, no hidden charges. The quotation you approve is the price you pay.</div></div>
+      <div class="ft reveal"><div><small>From</small><span class="from-text">No support after delivery</span></div><div class="arr"><span class="shaft"></span><span class="head"></span></div><div class="to"><small>To</small><span class="to-text">Free support included</span></div><div class="why">Every plan includes free support months, and our team answers on WhatsApp when you need a change, a fix or honest advice.</div></div>
+      <div class="ft reveal"><div><small>From</small><span class="from-text">Visitors who leave</span></div><div class="arr"><span class="shaft"></span><span class="head"></span></div><div class="to"><small>To</small><span class="to-text">Speed &amp; SEO that keep them</span></div><div class="why">Fast loading, mobile-first design and proper Google indexing from day one, so the customers who find you stay and buy.</div></div>
+      <div class="ft reveal"><div><small>From</small><span class="from-text">A logo made in a hurry</span></div><div class="arr"><span class="shaft"></span><span class="head"></span></div><div class="to"><small>To</small><span class="to-text">A brand that looks established</span></div><div class="why">Logo, colors and typography designed as one identity, so your website, social media and print all look like the same trusted business.</div></div>
     </div>
+    <div class="sec-link reveal"><a class="btn" href="about-us/">MORE ABOUT ABIZ</a></div>
   </div>
 </section>
 
 <!-- PORTFOLIO -->
-<section id="portfolio">
+<section id="portfolio" style="padding-top:40px">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="label">Our Portfolio</div>
-      <h2>Real businesses. Real websites. Live today.</h2>
-    </div>
-    <div class="quote reveal">“Excellent work! They designed a clean, professional and fast website for our company. Communication was great throughout the project and all changes were done quickly.”
-      <div class="who">Ali B · Trustpilot Review</div>
+      <div><div class="label">Our Portfolio</div><h2>Field notes from live work.</h2></div>
+      <p class="intro">Real businesses, real websites, live today. Every project below is running on its own domain right now, taking orders, calls and WhatsApp messages for its owner.</p>
     </div>
     <div class="works">
-      <div class="work reveal"><div class="thumb"><div class="dom">fsbusinesshub.com</div></div><div class="meta"><div class="cat">Business Services · Dubai, UAE</div><p>Corporate website for a Dubai business setup company with WhatsApp leads, SEO structure and social integration.</p></div></div>
-      <div class="work reveal"><div class="thumb"><div class="dom">aqibonlinestore.com</div></div><div class="meta"><div class="cat">E-Commerce Store · Pakistan</div><p>Complete online store with categories, product variants, cart and WhatsApp checkout, plus a full admin panel.</p></div></div>
-      <div class="work reveal"><div class="thumb"><div class="dom">unbeatablecleaningservice.com</div></div><div class="meta"><div class="cat">Cleaning Company · Florida, USA</div><p>Service website with online booking, quote forms and local SEO for a Florida commercial cleaning company.</p></div></div>
-      <div class="work reveal"><div class="thumb"><div class="dom">haulerstrack.com</div></div><div class="meta"><div class="cat">Truck Dispatch · USA</div><p>Truck dispatch website with service pages, lead forms and trust-building content for US carriers.</p></div></div>
-      <div class="work reveal"><div class="thumb"><div class="dom">emartoriginals.com</div></div><div class="meta"><div class="cat">Online Store · Pakistan</div><p>Multi-category store with product variations, seller commission system and cash on delivery checkout.</p></div></div>
-      <div class="work reveal"><div class="thumb"><div class="dom">sbh.com.pk</div></div><div class="meta"><div class="cat">Shoes &amp; Bags Store · Kasur</div><p>Siddique Boot House online store with departments, sizes, orders and a simple admin the owner runs himself.</p></div></div>
+      <div class="work reveal" data-rot="-2"><div class="thumb"><div class="dots"><i></i><i></i><i></i></div><div class="dom">fsbusinesshub.com</div></div><div class="meta"><div class="cat">Business Services · Dubai, UAE</div><p>Corporate website for a Dubai business setup company with WhatsApp leads, SEO structure and social integration.</p><div class="caption">Dubai client, live and taking leads</div></div></div>
+      <div class="work reveal" data-rot="1.6"><div class="thumb"><div class="dots"><i></i><i></i><i></i></div><div class="dom">aqibonlinestore.com</div></div><div class="meta"><div class="cat">E-Commerce Store · Pakistan</div><p>Complete online store with categories, product variants, cart and WhatsApp checkout, plus a full admin panel.</p><div class="caption">full store with admin panel</div></div></div>
+      <div class="work reveal" data-rot="-1.2"><div class="thumb"><div class="dots"><i></i><i></i><i></i></div><div class="dom">unbeatablecleaningservice.com</div></div><div class="meta"><div class="cat">Cleaning Company · Florida, USA</div><p>Service website with online booking, quote forms and local SEO for a Florida commercial cleaning company.</p><div class="caption">Florida, USA booking site</div></div></div>
+      <div class="work reveal" data-rot="2"><div class="thumb"><div class="dots"><i></i><i></i><i></i></div><div class="dom">haulerstrack.com</div></div><div class="meta"><div class="cat">Truck Dispatch · USA</div><p>Truck dispatch website with service pages, lead forms and trust-building content for US carriers.</p><div class="caption">US truck dispatch leads</div></div></div>
+      <div class="work quote-card reveal" data-rot="-1.2"><div class="qtext">“Excellent work! They designed a clean, professional and fast website for our company. Communication was great throughout the project and all changes were done quickly.”</div><div class="qwho">Ali B · Trustpilot Review</div></div>
+      <div class="work reveal" data-rot="-2"><div class="thumb"><div class="dots"><i></i><i></i><i></i></div><div class="dom">emartoriginals.com</div></div><div class="meta"><div class="cat">Online Store · Pakistan</div><p>Multi-category store with product variations, seller commission system and cash on delivery checkout.</p><div class="caption">COD store, seller system</div></div></div>
+      <div class="work quote-card reveal" data-rot="1.6"><div class="qtext">Rated 4.4 on Trustpilot, from 10 five-star client reviews.</div><div class="qwho">ABIZ Global Services</div></div>
+      <div class="work reveal" data-rot="-1.2"><div class="thumb"><div class="dots"><i></i><i></i><i></i></div><div class="dom">sbh.com.pk</div></div><div class="meta"><div class="cat">Shoes &amp; Bags Store · Kasur</div><p>Siddique Boot House online store with departments, sizes, orders and a simple admin the owner runs himself.</p><div class="caption">owner runs it himself</div></div></div>
+      <div class="work quote-card reveal" data-rot="2"><div class="qtext">Your business could be the next note in this field book.</div><div class="qwho"><a href="our-portfolio/" style="color:#46ecff;text-decoration:none">SEE THE FULL PORTFOLIO →</a></div></div>
     </div>
   </div>
 </section>
@@ -304,14 +155,13 @@
 <!-- PRICING -->
 <section class="pricing" id="pricing">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="label">Pricing &amp; Packaging</div>
-      <h2>Providing best pricing for clients.</h2>
-      <p>Monthly plans that include your website, setup and support. One-time plans are also available, ask us on WhatsApp for a fixed quotation.</p>
+    <div class="sec-head on-dark reveal">
+      <div><div class="label on-dark">Pricing &amp; Packaging</div><h2>Providing best pricing for clients.</h2></div>
+      <p class="intro">Monthly plans that include your website, setup and support. One-time plans are also available, ask us on WhatsApp for a fixed quotation.</p>
     </div>
     <div class="plans">
       <div class="plan reveal">
-        <h3>Startup</h3><div class="term">6 Month Plan</div>
+        <div><h3>Startup</h3><div class="term">6 Month Plan</div></div>
         <div class="price">$89<small> / Month</small></div>
         <ul>
           <li>5 Page Business Website</li>
@@ -321,11 +171,11 @@
           <li>Mobile Responsive Design</li>
           <li>1 Month Free Support</li>
         </ul>
-        <a class="btn btn-blue" href="https://wa.me/923185802098?text=Assalamualaikum%20bhai%2C%20mujhe%20Startup%20plan%20%28%2489%2Fmonth%29%20ki%20details%20chahiye" target="_blank" rel="noopener">PURCHASE NOW</a>
+        <a class="btn" href="https://wa.me/923185802098?text=Assalamualaikum%20bhai%2C%20mujhe%20Startup%20plan%20%28%2489%2Fmonth%29%20ki%20details%20chahiye" target="_blank" rel="noopener">PURCHASE NOW →</a>
       </div>
-      <div class="plan hot reveal">
+      <div class="plan reveal">
         <div class="badge">MOST POPULAR</div>
-        <h3>Business Scale</h3><div class="term">12 Months Plan</div>
+        <div><h3>Business Scale</h3><div class="term">12 Months Plan</div></div>
         <div class="price">$129<small> / Month</small></div>
         <ul>
           <li>Up to 10 Pages OR E-commerce Store</li>
@@ -337,10 +187,10 @@
           <li>2 Months Free Support</li>
           <li>Available on Installments</li>
         </ul>
-        <a class="btn btn-cyan" href="https://wa.me/923185802098?text=Assalamualaikum%20bhai%2C%20mujhe%20Business%20Scale%20plan%20%28%24129%2Fmonth%29%20ki%20details%20chahiye" target="_blank" rel="noopener">PURCHASE NOW</a>
+        <a class="btn btn-solid" href="https://wa.me/923185802098?text=Assalamualaikum%20bhai%2C%20mujhe%20Business%20Scale%20plan%20%28%24129%2Fmonth%29%20ki%20details%20chahiye" target="_blank" rel="noopener">PURCHASE NOW →</a>
       </div>
       <div class="plan reveal">
-        <h3>Enterprise</h3><div class="term">12 Month Plan</div>
+        <div><h3>Enterprise</h3><div class="term">12 Month Plan</div></div>
         <div class="price">$249<small> / Month</small></div>
         <ul>
           <li>Custom Designed Website</li>
@@ -352,7 +202,7 @@
           <li>6 Months Priority Support</li>
           <li>Available on Installments</li>
         </ul>
-        <a class="btn btn-blue" href="https://wa.me/923185802098?text=Assalamualaikum%20bhai%2C%20mujhe%20Enterprise%20plan%20%28%24249%2Fmonth%29%20ki%20details%20chahiye" target="_blank" rel="noopener">PURCHASE NOW</a>
+        <a class="btn" href="https://wa.me/923185802098?text=Assalamualaikum%20bhai%2C%20mujhe%20Enterprise%20plan%20%28%24249%2Fmonth%29%20ki%20details%20chahiye" target="_blank" rel="noopener">PURCHASE NOW →</a>
       </div>
     </div>
     <p class="note reveal">Every project starts with a free quotation. Only 20% advance to begin, the rest when your website is live.</p>
@@ -363,44 +213,81 @@
 <section id="team">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="label">The People Behind ABIZ</div>
-      <h2>A small team that answers by name.</h2>
-      <p>No call centres and no ticket queues. The people who quote your project are the people who build it and support it.</p>
+      <div><div class="label">The People Behind ABIZ</div><h2>A small team that answers by name.</h2></div>
+      <p class="intro">No call centres and no ticket queues. The people who quote your project are the people who build it and support it.</p>
     </div>
-    <div class="team-grid">
-      <div class="person reveal"><div class="avatar">SW</div><h3>Sardar Wafa Abbas</h3><div class="role">CEO &amp; Co-Founder</div><p>Leads strategy, client projects and delivery. Sardar personally reviews every website before it goes live.</p></div>
-      <div class="person reveal"><div class="avatar">IH</div><h3>Ibrar Ul Hassan</h3><div class="role">Co-Founder &amp; Director</div><p>Co-founder of ABIZ Global Services, overseeing operations, partnerships and business growth.</p></div>
-      <div class="person reveal"><div class="avatar">DS</div><h3>Design Studio</h3><div class="role">Brand &amp; UI Design</div><p>Logos, brand identity and website design that makes a new business look established from its first day online.</p></div>
-      <div class="person reveal"><div class="avatar">SD</div><h3>Support Desk</h3><div class="role">WhatsApp Support</div><p>Fast answers on WhatsApp for changes, fixes and honest advice, during your project and long after launch.</p></div>
+    <div class="team-wrap" id="teamWrap">
+      <div class="team-line"></div><div class="team-head"></div>
+      <div class="team-grid">
+        <div class="person"><div class="avatar">SW</div><h3>Sardar Wafa Abbas</h3><div class="role">CEO &amp; Co-Founder</div><p>Leads strategy, client projects and delivery. Sardar personally reviews every website before it goes live.</p></div>
+        <div class="person"><div class="avatar">IH</div><h3>Ibrar Ul Hassan</h3><div class="role">Co-Founder &amp; Director</div><p>Co-founder of ABIZ Global Services, overseeing operations, partnerships and business growth.</p></div>
+        <div class="person"><div class="avatar">DS</div><h3>Design Studio</h3><div class="role">Brand &amp; UI Design</div><p>Logos, brand identity and website design that makes a new business look established from its first day online.</p></div>
+        <div class="person"><div class="avatar">SD</div><h3>Support Desk</h3><div class="role">WhatsApp Support</div><p>Fast answers on WhatsApp for changes, fixes and honest advice, during your project and long after launch.</p></div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- PROCESS -->
-<section class="process" id="process">
+<section id="process" style="padding-top:40px">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="label on-dark">How We Work</div>
-      <h2>From first message to live website, in seven steps.</h2>
-    </div>
-    <div class="chapters">
-      <div class="chapter reveal"><div class="cno">1</div><h3>Discovery Call</h3><p>You tell us about your business on WhatsApp or a call. We ask the right questions and understand exactly what you need.</p></div>
-      <div class="chapter reveal"><div class="cno">2</div><h3>Free Quotation</h3><p>You receive a written quotation with a fixed price, clear scope and timeline. No hidden charges, ever.</p></div>
-      <div class="chapter reveal"><div class="cno">3</div><h3>Design &amp; Branding</h3><p>We design your website around your brand, and you approve the look before development begins.</p></div>
-      <div class="chapter reveal"><div class="cno">4</div><h3>Development</h3><p>Your website or store is built fast, mobile-first and secure, with daily progress updates.</p></div>
-      <div class="chapter reveal"><div class="cno">5</div><h3>Content &amp; SEO Setup</h3><p>Pages, products, contact forms, Google indexing, sitemap and basic SEO are set up properly.</p></div>
-      <div class="chapter reveal"><div class="cno">6</div><h3>Testing &amp; Launch</h3><p>We test every page, form and button on real phones, then your website goes live on your domain.</p></div>
-      <div class="chapter reveal"><div class="cno">7</div><h3>Support &amp; Growth</h3><p>Free support months are included, and we stay available for updates, SEO and marketing as you grow.</p></div>
+    <div class="process-layout">
+      <div class="cover reveal">
+        <div class="cover-inner">
+          <div class="clabel">ABIZ FIELD REPORT</div>
+          <h3>How We Work</h3>
+          <span class="cbadge">FREE QUOTE</span>
+          <div class="diag" aria-hidden="true">
+            <svg viewBox="0 0 200 200" fill="none">
+              <defs>
+                <linearGradient id="diaggrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#087bd0"/><stop offset="1" stop-color="#46ecff"/></linearGradient>
+                <pattern id="diagdots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="rgba(255,255,255,.55)"/></pattern>
+              </defs>
+              <g transform="rotate(45 100 100)">
+                <path d="M94 10 H106 V150 L124 150 L100 192 L76 150 L94 150 Z" fill="url(#diaggrad)"/>
+                <path d="M94 10 H106 V150 L124 150 L100 192 L76 150 L94 150 Z" fill="url(#diagdots)"/>
+              </g>
+            </svg>
+          </div>
+          <p>Seven steps from first message to a live website that brings customers. Fixed price, daily updates, free support after launch.</p>
+          <div class="cbrand">ABIZ</div>
+          <div class="cfoot"><img src="abiz-mark.png" alt="ABIZ"><span>ABIZ GLOBAL SERVICES<br>PAKISTAN · UAE · USA</span></div>
+        </div>
+      </div>
+      <div class="process-right">
+        <div class="sec-head reveal">
+          <div><div class="label">How We Work</div><h2>From first message to live website.</h2></div>
+          <p class="intro">Seven clear chapters. You approve each one before we turn the page, so the finished website is exactly the one you signed off.</p>
+        </div>
+        <div class="chapters" style="margin-top:40px">
+          <div class="chapter reveal"><div class="cno">Chapter 1</div><h3>Discovery Call</h3><p>You tell us about your business on WhatsApp or a call. We ask the right questions and understand exactly what you need.</p></div>
+          <div class="chapter reveal"><div class="cno">Chapter 2</div><h3>Free Quotation</h3><p>You receive a written quotation with a fixed price, clear scope and timeline. No hidden charges, ever.</p></div>
+          <div class="chapter reveal"><div class="cno">Chapter 3</div><h3>Design &amp; Branding</h3><p>We design your website around your brand, and you approve the look before development begins.</p></div>
+          <div class="chapter reveal"><div class="cno">Chapter 4</div><h3>Development</h3><p>Your website or store is built fast, mobile-first and secure, with daily progress updates.</p></div>
+          <div class="chapter reveal"><div class="cno">Chapter 5</div><h3>Content &amp; SEO Setup</h3><p>Pages, products, contact forms, Google indexing, sitemap and basic SEO are set up properly.</p></div>
+          <div class="chapter reveal"><div class="cno">Chapter 6</div><h3>Testing &amp; Launch</h3><p>We test every page, form and button on real phones, then your website goes live on your domain.</p></div>
+          <div class="chapter reveal"><div class="cno">Chapter 7</div><h3>Support &amp; Growth</h3><p>Free support months are included, and we stay available for updates, SEO and marketing as you grow.</p></div>
+        </div>
+        <form class="lead-form reveal" id="leadForm">
+          <h3>Start with a free quote</h3>
+          <div class="lf-grid">
+            <div class="field"><label for="leadEmail">Work Email</label><input id="leadEmail" type="email" placeholder="you@business.com" required></div>
+            <div class="field"><label for="leadNeed">Your Need</label>
+              <select id="leadNeed"><option>Custom Web Development</option><option>E-Commerce Store</option><option>AI &amp; Business Automation</option><option>SEO &amp; Digital Growth</option><option>Brand Identity Design</option><option>Social Media Marketing</option></select></div>
+          </div>
+          <button class="btn" type="submit">GET MY FREE QUOTE →</button>
+        </form>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- REVIEWS -->
-<section id="reviews">
+<section id="reviews" style="padding-top:40px">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="label">Client Reviews</div>
-      <h2>Rated Great on Trustpilot.</h2>
+      <div><div class="label">Client Reviews</div><h2>Rated Great on Trustpilot.</h2></div>
+      <p class="intro">Real words from real clients, published on Trustpilot. We would rather show you their reviews than our promises.</p>
     </div>
     <div class="reviews-grid">
       <div class="review reveal"><div class="stars">★★★★★</div><p>“Abiz services dealt with very professional, quick response, very cooperative, and reasonable price with quality service. No any hidden charges.”</p><div class="rwho"><b>Rashid Iqbal</b> · Nov 2026</div></div>
@@ -414,48 +301,55 @@
   </div>
 </section>
 
-<!-- BLOG -->
-<section id="blog" style="padding-top:0">
+<!-- FAQ PREVIEW -->
+<section id="faqs" style="padding-top:40px">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="label">Blog</div>
-      <h2>Notes on growing online.</h2>
-      <p>Short, practical guides for business owners: website costs, SEO basics, and what actually brings customers. New articles are published on our blog.</p>
-    </div>
-    <div class="works">
-      <div class="work reveal"><div class="thumb"><div class="dom">Website Cost Guide</div></div><div class="meta"><div class="cat">Guides</div><p>What a business website really costs in Pakistan, and what should be included in the price.</p></div></div>
-      <div class="work reveal"><div class="thumb"><div class="dom">Google Business Profile</div></div><div class="meta"><div class="cat">Local SEO</div><p>The checklist local businesses use to appear on Google Maps and win nearby customers.</p></div></div>
-      <div class="work reveal"><div class="thumb"><div class="dom">WhatsApp Selling</div></div><div class="meta"><div class="cat">E-Commerce</div><p>How stores use WhatsApp checkout to turn website visitors into confirmed orders.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- FAQS -->
-<section id="faqs" style="padding-top:20px">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="label">FAQs</div>
-      <h2>Before you ask.</h2>
-    </div>
-    <div class="faq-list">
-      <div class="faq reveal"><button>How much does a website cost?<span class="plus">+</span></button><div class="ans"><p>Monthly plans start at $89 per month, and one-time fixed-price packages are also available. Every project begins with a free written quotation, so you know the exact price before we start. No hidden charges.</p></div></div>
-      <div class="faq reveal"><button>How long does it take to launch?<span class="plus">+</span></button><div class="ans"><p>Most business websites launch in 7 to 14 working days. E-commerce stores and custom projects take a little longer, and your quotation states the timeline clearly.</p></div></div>
-      <div class="faq reveal"><button>How does payment work?<span class="plus">+</span></button><div class="ans"><p>Only 20% advance to start your project. The remaining balance is paid when your website is complete and live. Monthly plans and installments are available on Business Scale and Enterprise.</p></div></div>
-      <div class="faq reveal"><button>Are domain and hosting included?<span class="plus">+</span></button><div class="ans"><p>Yes, our packages include domain and hosting setup for the first year, professional email setup, and SSL security. Renewal pricing is explained in your quotation before you commit.</p></div></div>
-      <div class="faq reveal"><button>Do you provide support after launch?<span class="plus">+</span></button><div class="ans"><p>Every plan includes free support, from 1 month on Startup to 6 months priority support on Enterprise. After that, affordable monthly maintenance keeps your site updated and secure.</p></div></div>
+    <div class="faq-layout">
+      <div class="faq-side reveal">
+        <div class="label">FAQs</div>
+        <h2>Before<br>you ask.</h2>
+        <div class="big">Five Straight Answers</div>
+        <div class="faq-deco" aria-hidden="true"><span class="dcircle"></span><span class="darrow">→</span></div>
+        <p>Fixed prices, clear timelines and support after launch. If your question is not here, message us and we will answer it directly.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq reveal"><button>How much does a website cost?<span class="carr">↓</span></button><div class="ans"><p>Monthly plans start at $89 per month, and one-time fixed-price packages are also available. Every project begins with a free written quotation, so you know the exact price before we start. No hidden charges.</p></div></div>
+        <div class="faq reveal"><button>How long does it take to launch?<span class="carr">↓</span></button><div class="ans"><p>Most business websites launch in 7 to 14 working days. E-commerce stores and custom projects take a little longer, and your quotation states the timeline clearly.</p></div></div>
+        <div class="faq reveal"><button>How does payment work?<span class="carr">↓</span></button><div class="ans"><p>Only 20% advance to start your project. The remaining balance is paid when your website is complete and live. Monthly plans and installments are available on Business Scale and Enterprise.</p></div></div>
+        <div class="faq reveal"><button>Are domain and hosting included?<span class="carr">↓</span></button><div class="ans"><p>Yes, our packages include domain and hosting setup for the first year, professional email setup, and SSL security. Renewal pricing is explained in your quotation before you commit.</p></div></div>
+        <div class="faq reveal"><button>Do you provide support after launch?<span class="carr">↓</span></button><div class="ans"><p>Every plan includes free support, from 1 month on Startup to 6 months priority support on Enterprise. After that, affordable monthly maintenance keeps your site updated and secure.</p></div></div>
+        <div class="sec-link reveal"><a class="btn" href="frequently-asked-questions/">ALL FREQUENTLY ASKED QUESTIONS</a></div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- CONTACT -->
-<section class="contact" id="contact">
+<div class="arrow-band" aria-hidden="true"><span class="band-label">START YOUR PROJECT</span></div>
+<section id="contact">
   <div class="wrap">
-    <div class="label on-dark reveal">Contact</div>
-    <h2 class="reveal">Tell us about your project.</h2>
-    <p class="reveal">Send one WhatsApp message and get a free quotation with a fixed price and timeline. No obligation, no pressure.</p>
-    <div class="cta-row reveal">
-      <a class="btn btn-cyan" href="https://wa.me/923185802098?text=Assalamualaikum%20bhai%2C%20mujhe%20website%20ke%20liye%20free%20quote%20chahiye" target="_blank" rel="noopener">CHAT ON WHATSAPP</a>
-      <a class="btn btn-ghost" href="mailto:info@abizglobalservices.com">info@abizglobalservices.com</a>
+    <div class="sec-head reveal">
+      <div><div class="label">Contact</div><h2>Tell us about your project.</h2></div>
+      <p class="intro">Fill the short form and it opens WhatsApp with your message ready to send. You get a free quotation with a fixed price and timeline. No obligation, no pressure.</p>
+    </div>
+    <div class="contact-layout">
+      <form class="contact-form reveal" id="quoteForm">
+        <h3>Get your free quote</h3>
+        <p class="fsub">This form sends your details straight to our WhatsApp. Nothing is stored on this page.</p>
+        <div class="field"><label for="fName">Name</label><input id="fName" type="text" placeholder="e.g. Ahmed Khan" required></div>
+        <div class="field"><label for="fEmail">Email</label><input id="fEmail" type="email" placeholder="you@business.com"></div>
+        <div class="field"><label for="fBuild">What Should We Build?</label><textarea id="fBuild" placeholder="Tell us about your business and what you need..."></textarea></div>
+        <button class="btn btn-solid" type="submit">SEND →</button>
+        <p class="fnote">Opens WhatsApp with your message ready. Just press send there.</p>
+      </form>
+      <div class="contact-info reveal">
+        <h3>One message is enough to start.</h3>
+        <p>Most projects begin with a single WhatsApp message. Tell us what your business does and what you need, and we reply with honest advice and a written quotation.</p>
+        <div class="cline"><small>Email Us</small><a class="big-email" href="mailto:info@abizglobalservices.com">info@abizglobalservices.com</a></div>
+        <div class="cline"><small>WhatsApp</small><a href="https://wa.me/923185802098" target="_blank" rel="noopener">+92 318 5802098</a></div>
+        <div class="cline"><small>Follow Us</small><a href="https://www.facebook.com/abizglobalservices/" target="_blank" rel="noopener">Facebook</a> · <a href="https://instagram.com/abiz_globalservices" target="_blank" rel="noopener">Instagram</a> · <a href="https://x.com/abiz_global" target="_blank" rel="noopener">X</a></div>
+        <div class="cline"><small>Serving</small>Pakistan · UAE · USA</div>
+      </div>
     </div>
   </div>
 </section>
@@ -464,14 +358,14 @@
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a class="brand" href="#home"><img src="abiz-mark.png" alt="ABIZ Global Services"><span><span class="bname">ABIZ</span><br><span class="bsub">GLOBAL SERVICES</span></span></a>
+        <a class="brand" href="./"><img src="abiz-mark.png" alt="ABIZ Global Services"><span><span class="bname">ABIZ</span><br><span class="bsub">GLOBAL SERVICES</span></span></a>
         <p style="margin-top:16px;font-size:14px;line-height:1.7">Full-service digital agency building websites, brands and growth systems for businesses in Pakistan, UAE and USA.</p>
       </div>
       <div><h4>Pages</h4>
-        <a href="#home">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#blog">Blog</a><a href="#contact">Contact</a><a href="#faqs">FAQs</a>
+        <a href="./">Home</a><a href="our-services/">Services</a><a href="about-us/">About</a><a href="our-portfolio/">Portfolio</a><a href="blog/">Blog</a><a href="contact/">Contact</a><a href="frequently-asked-questions/">FAQs</a>
       </div>
       <div><h4>Services</h4>
-        <a href="#services">Custom Web Development</a><a href="#services">Brand Identity Design</a><a href="#services">AI &amp; Business Automation</a><a href="#services">SEO &amp; Digital Growth</a>
+        <a href="our-services/">Custom Web Development</a><a href="our-services/">Brand Identity Design</a><a href="our-services/">AI &amp; Business Automation</a><a href="our-services/">SEO &amp; Digital Growth</a>
       </div>
       <div><h4>Connect</h4>
         <a href="https://www.facebook.com/abizglobalservices/" target="_blank" rel="noopener">Facebook</a>
@@ -481,56 +375,20 @@
         <a href="mailto:info@abizglobalservices.com">info@abizglobalservices.com</a>
       </div>
     </div>
+    <div class="giant">A<span>BIZ</span></div>
+    <div class="foot-links">
+      <a href="./">Home</a><a href="our-services/">Services</a><a href="about-us/">About</a><a href="our-portfolio/">Portfolio</a><a href="blog/">Blog</a><a href="contact/">Contact</a><a href="frequently-asked-questions/">FAQs</a>
+    </div>
     <div class="foot-bottom">
       <span>© 2026 ABIZ GLOBAL SERVICES. ALL RIGHTS RESERVED.</span>
       <span>TERMS OF SERVICE · PRIVACY POLICY · REFUND &amp; CANCELLATION POLICY</span>
+      <a class="top-btn" href="#home" aria-label="Back to top">↑</a>
     </div>
   </div>
 </footer>
 
 <a class="wa-float" href="https://wa.me/923185802098" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg></a>
 
-<script>
-  // header
-  const header = document.getElementById('header');
-  addEventListener('scroll', ()=> header.classList.toggle('scrolled', scrollY > 40), {passive:true});
-  header.classList.add('scrolled');
-  const menu = document.getElementById('menu');
-  document.getElementById('burger').addEventListener('click', ()=> menu.classList.toggle('open'));
-  menu.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=> menu.classList.remove('open')));
-
-  // marquee
-  const items = ['WEB DEVELOPMENT','E-COMMERCE STORES','AI AUTOMATION','SEO & GROWTH','BRAND IDENTITY','SOCIAL MEDIA MARKETING'];
-  const seq = items.map(i=>'<span>'+i+'</span><span>✦</span>').join('');
-  document.getElementById('marquee').innerHTML = seq + seq;
-
-  // reveal on scroll
-  const io = new IntersectionObserver(es=> es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.12});
-  document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
-
-  // counters
-  const cio = new IntersectionObserver(es=> es.forEach(e=>{
-    if(!e.isIntersecting) return; cio.unobserve(e.target);
-    const end = +e.target.dataset.count, t0 = performance.now(), dur = 1400;
-    (function tick(now){ const p = Math.min(1,(now-t0)/dur); e.target.textContent = Math.round(end*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(tick); })(t0);
-  }), {threshold:.4});
-  document.querySelectorAll('[data-count]').forEach(el=> cio.observe(el));
-
-  // service bearing arrow follows the row in view
-  const rows = document.querySelectorAll('.svc');
-  const sio = new IntersectionObserver(es=> es.forEach(e=>{
-    if(e.isIntersecting){ rows.forEach(r=> r.classList.remove('active')); e.target.classList.add('active'); }
-  }), {rootMargin:'-38% 0px -38% 0px'});
-  rows.forEach(r=> sio.observe(r));
-
-  // faq accordion
-  document.querySelectorAll('.faq button').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      const faq = btn.parentElement, ans = faq.querySelector('.ans'), open = faq.classList.contains('open');
-      document.querySelectorAll('.faq.open').forEach(f=>{ f.classList.remove('open'); f.querySelector('.ans').style.maxHeight = '0px'; });
-      if(!open){ faq.classList.add('open'); ans.style.maxHeight = ans.scrollHeight + 'px'; }
-    });
-  });
-</script>
+<script src="script.js"></script>
 </body>
 </html>

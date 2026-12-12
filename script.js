@@ -60,6 +60,14 @@
     addEventListener('resize', ftScrub);
     ftScrub();
   }
+  // pinned stage progress helper
+  function pinP(id){
+    const w = document.getElementById(id);
+    if(!w) return 0;
+    const r = w.getBoundingClientRect();
+    const total = w.offsetHeight - innerHeight;
+    return total > 0 ? Math.max(0, Math.min(1, -r.top / total)) : 0;
+  }
   // service glyphs mirror compass bearings
   (function(){
     const bFromH = [40, 22, 5, -33, 58, -52];
@@ -129,18 +137,18 @@
       const q = worksBox.querySelector('.quote-card');
       let cx = br.left + br.width/2, cy = br.top + 300;
       if(q){ const qr = q.getBoundingClientRect(); cx = qr.left + qr.width/2; cy = qr.top + qr.height/2; }
+      const sc = br.width / worksBox.offsetWidth || 1;
       offsets = workCards.map(c=>{
         if(c.classList.contains('quote-card') && c.querySelector('.qtext') && c.textContent.includes('Excellent work')) return { dx: 0, dy: 0 };
         const r = c.getBoundingClientRect();
-        return { dx: (cx - (r.left + r.width/2)) * 0.9, dy: (cy - (r.top + r.height/2)) * 0.9 };
+        return { dx: (cx - (r.left + r.width/2)) * 0.9 / sc, dy: (cy - (r.top + r.height/2)) * 0.9 / sc };
       });
     }
     function spread(){
       const br = worksBox.getBoundingClientRect();
       const vh = innerHeight;
-      let p = (vh * 0.34 - br.top) / (vh * 0.3);
-      p = Math.max(0, Math.min(1, p));
-      p = Math.max(0, Math.min(1, (p - 0.12) / 0.55));
+      let p = pinP('collagePin');
+      p = Math.max(0, Math.min(1, (p - 0.28) / 0.42));
       const e = 1 - Math.pow(1 - p, 3);
       p = e + Math.sin(p * Math.PI) * 0.04 * p;
       workCards.forEach((c,i)=>{
@@ -203,7 +211,8 @@
       const vh = innerHeight;
       const r = teamWrapEl.getBoundingClientRect();
       const travel = Math.max(0, teamRow.scrollWidth - teamWrapEl.clientWidth);
-      const p = Math.max(0, Math.min(1, (vh * 0.62 - r.top) / (vh * 0.55)));
+      let p = Math.max(0, Math.min(1, (pinP('teamPin') - 0.04) / 0.9));
+      p = p * p * (3 - 2 * p);
       teamRow.style.transform = 'translateX(' + (-p * travel).toFixed(1) + 'px)';
     }
     addEventListener('scroll', teamScrub, {passive:true});
@@ -217,7 +226,7 @@
     function fragScrub(){
       const vh = innerHeight;
       const r = cover.getBoundingClientRect();
-      let p = Math.max(0, Math.min(1, (vh * 0.8 - r.top) / (vh * 0.45)));
+      let p = Math.max(0, Math.min(1, (pinP('processPin') - 0.12) / 0.6));
       p = 1 - Math.pow(1 - p, 3);
       frags.forEach(f=>{
         const dx = +f.dataset.dx, dy = +f.dataset.dy, rot = +f.dataset.r;
@@ -236,7 +245,7 @@
     function bandScrub(){
       const vh = innerHeight;
       const r = band.getBoundingClientRect();
-      const p = Math.max(0, Math.min(1, (vh * 0.85 - r.top) / (vh * 0.5)));
+      const p = Math.max(0, Math.min(1, (pinP('bandPin') - 0.1) / 0.65));
       const w = band.clientWidth;
       const drawn = Math.max(46, p * (w - 14));
       shaft.style.width = drawn.toFixed(1) + 'px';

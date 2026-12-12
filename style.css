@@ -533,3 +533,58 @@ section#team{overflow:hidden}
 @media(max-width:1000px){
   .ft .from-text::after{width:100%;left:0}
 }
+
+/* ===== v6 pinned scroll stages ===== */
+.pin-section{padding:0}
+.pin-wrap{position:relative}
+#collagePin{height:270vh}
+#teamPin{height:240vh}
+#processPin{height:230vh}
+#bandPin{height:190vh}
+.pin-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:86px 0 26px}
+.pin-stage .wrap{width:100%}
+.pin-stage .sec-head{margin-bottom:26px}
+.work .thumb{height:150px}
+.work .caption{top:140px}
+.work .meta p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#collagePin .works{transform:scale(.84);transform-origin:top center;margin-bottom:-165px}
+#processPin .process-layout{width:100%}
+#process .lead-form{max-width:640px;margin:46px auto 96px}
+.arrow-band{width:100vw;margin-left:calc(50% - 50vw);margin-top:34px}
+#contact{padding-bottom:110px}
+#contact .contact-layout{margin-top:6px}
+@media(max-width:1000px){
+  .pin-stage{padding:74px 0 18px}
+  #collagePin{height:250vh}
+  #teamPin{height:250vh}
+  #bandPin{height:175vh}
+  #collagePin .works{transform:none;margin-bottom:0;grid-template-columns:repeat(3,1fr);gap:10px}
+  #collagePin .work{padding:8px}
+  #collagePin .work .thumb{height:92px}
+  #collagePin .work .dom{font-size:10px;left:8px;bottom:20px}
+  #collagePin .work .caption{top:auto;bottom:6px;left:6px;font-size:7.5px;padding:3px 5px;letter-spacing:.08em}
+  #collagePin .work .meta p,#collagePin .work .cat{display:none}
+  #collagePin .work .qtext{font-size:11px;line-height:1.45}
+  #collagePin .work .qwho{font-size:8px}
+  #collagePin .work.quote-card{padding:12px}
+  #processPin{height:220vh}
+  #processPin .pin-stage{height:auto;top:-440px;overflow:visible;padding:66px 0 16px}
+}
+
+.pin-section{overflow:visible}
+
+section#team.pin-section{overflow:visible}
+
+@media(max-width:1000px){
+  #processPin .pin-stage{height:100vh;height:100svh;top:0;overflow:hidden}
+  #processPin .process-layout{transform:scale(.62);transform-origin:top center;margin-bottom:-486px}
+  #collagePin .work .dom{white-space:normal;word-break:break-all;line-height:1.35}
+}
+
+.process-mobile-extra{display:none}
+@media(max-width:1000px){
+  #processPin .process-layout{transform:none;margin-bottom:0;display:block}
+  #processPin .process-right{display:none}
+  #processPin .cover{max-width:420px;margin:0 auto}
+  .process-mobile-extra{display:block;margin-top:30px}
+}

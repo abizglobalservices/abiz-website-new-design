@@ -588,3 +588,9 @@ section#team.pin-section{overflow:visible}
   #processPin .cover{max-width:420px;margin:0 auto}
   .process-mobile-extra{display:block;margin-top:30px}
 }
+
+/* band arrowhead: proper chevron tip */
+.band-head{width:66px;height:80px;transform:translate(-16px,-50%);clip-path:polygon(0 0,100% 50%,0 100%,34% 50%)}
+footer{padding-top:70px}
+
+.giant{font-size:min(31vw,360px);line-height:.8;letter-spacing:.01em;margin:10px 0 -.14em}

@@ -1,283 +1,337 @@
-// ABIZ Global Services shared script
-(function(){
-  // header hide on scroll down, show on scroll up
-  const header = document.getElementById('header');
-  let lastY = 0;
-  addEventListener('scroll', ()=>{
-    const y = scrollY;
-    header.classList.toggle('scrolled', y > 30);
-    if(y > 140 && y > lastY + 4) header.classList.add('hidden');
-    else if(y < lastY - 4 || y <= 140) header.classList.remove('hidden');
-    lastY = y;
-  }, {passive:true});
-  const menu = document.getElementById('menu');
-  const burger = document.getElementById('burger');
-  if(burger) burger.addEventListener('click', ()=> menu.classList.toggle('open'));
-  if(menu) menu.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=> menu.classList.remove('open')));
+
+(() => {
+const live = document.documentElement.hasAttribute('data-8b-live');
+const measures = new Set();
+let queued = false;
+const run = fn => { try { fn(); } catch (error) { console.error('[motion-kit] measure failed', error); } };
+const remeasure = () => {
+if (queued) return;
+queued = true;
+requestAnimationFrame(() => { queued = false; measures.forEach(run); realign(); });
+};
+const realign = () => document.getAnimations().forEach(animation => {
+if (animation.timeline && animation.timeline !== document.timeline && animation.playState === 'running') { animation.pause(); animation.play(); }
+});
+window.motionKit = {
+live,
+box(element) {
+if (!(element instanceof HTMLElement)) { const r = element.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }
+let x = 0, y = 0, node = element;
+while (node) { x += node.offsetLeft; y += node.offsetTop; node = node.offsetParent; }
+return { x, y, w: element.offsetWidth, h: element.offsetHeight };
+},
+set(element, vars) { for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, String(value)); },
+measure(fn) { if (!live) return; measures.add(fn); run(fn); },
+scene(id, fn) {
+if (!live) return;
+try { fn(); } catch (error) {
+console.error(`[motion-kit] scene ${id} failed; its section stays static`, error);
+document.querySelector(`style[data-8b-part="scene:${id}"]`)?.setAttribute('media', 'not all');
+}
+}
+};
+if (!live) { window.motionReady = Promise.resolve(); return; }
+const number = () => document.querySelectorAll('[data-8b-items]').forEach(group => {
+let items;
+try { items = [...group.querySelectorAll(group.getAttribute('data-8b-items'))]; } catch { return; }
+items.forEach((item, index) => { item.style.setProperty('--i', index); item.style.setProperty('--n', items.length); });
+});
+number();
+measures.add(number);
+requestAnimationFrame(realign);
+new ResizeObserver(remeasure).observe(document.body);
+document.fonts?.ready.then(remeasure);
+addEventListener('load', remeasure);
+window.motionReady = (document.fonts?.ready ?? Promise.resolve()).then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+})();
+(() => {
+const kit = window.motionKit;
+if (!kit.live || !matchMedia('(pointer: fine)').matches) return;
+let target = scrollY, current = scrollY, last = 0, running = false, paused = false;
+const inner = (node, dy) => {
+for (; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
+if (!/(auto|scroll)/.test(getComputedStyle(node).overflowY) || node.scrollHeight <= node.clientHeight) continue;
+if (dy > 0 ? node.scrollTop + node.clientHeight < node.scrollHeight - 1 : node.scrollTop > 0) return true;
+}
+return false;
+};
+const step = now => {
+current += (target - current) * (1 - Math.exp(-5.3 * Math.min(0.05, (now - last) / 1000)));
+last = now;
+if (Math.abs(target - current) < 0.5) current = target;
+scrollTo({ top: current, behavior: 'instant' });
+if (current !== target) requestAnimationFrame(step); else running = false;
+};
+addEventListener('wheel', event => {
+if (paused || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
+event.preventDefault();
+if (!running) target = current = scrollY;
+const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? innerHeight : 1;
+target = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
+if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
+}, { passive: false });
+kit.wheel = { stop() { paused = true; }, start() { paused = false; } };
+})();
+(() => {
+const kit = window.motionKit;
+if (!kit.live) return;
+const at = element => {
+const own = /^(\d{1,3}(?:\.\d+)?)%$/.exec((element.getAttribute('data-8b-enter') || '').trim());
+return own && +own[1] <= 100 ? own[1] / 100 : 0.88;
+};
+let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element) }));
+let queued = false;
+const check = () => {
+queued = false;
+pending = pending.filter(item => {
+if (item.y > scrollY + innerHeight * item.at) return true;
+item.element.classList.add('is-in');
+return false;
+});
+};
+const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
+kit.measure(() => { pending.forEach(item => { item.y = kit.box(item.element).y; }); queue(); });
+addEventListener('scroll', queue, { passive: true });
+})();
+(() => {
+const kit = window.motionKit;
+if (!kit.live) return;
+const sheet = new CSSStyleSheet();
+sheet.replaceSync('.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}.line:not(:last-child){margin-bottom:0}.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
+document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+const sources = new WeakMap(), widths = new WeakMap();
+const graphemes = typeof Intl.Segmenter === 'function'
+? text => [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)].map(part => part.segment)
+: text => [...text];
+const span = (className, text) => { const element = document.createElement('span'); element.className = className; if (text != null) element.textContent = text; return element; };
+const split = element => {
+const mode = element.getAttribute('data-8b-split');
+if (sources.has(element)) element.innerHTML = sources.get(element); else sources.set(element, element.innerHTML);
+const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT), texts = [];
+while (walker.nextNode()) texts.push(walker.currentNode);
+let index = 0;
+for (const node of texts) {
+const fragment = document.createDocumentFragment();
+for (const piece of node.data.split(/(\s+)/)) {
+if (!piece) continue;
+if (/^\s+$/.test(piece)) { fragment.append(piece); continue; }
+const word = span('w');
+if (mode === 'chars') {
+word.setAttribute('aria-hidden', 'true');
+for (const character of graphemes(piece)) { const c = span('c', character); c.style.setProperty('--i', index++); word.append(c); }
+} else {
+word.textContent = piece;
+if (mode === 'words') word.style.setProperty('--i', index++);
+}
+fragment.append(word);
+}
+node.replaceWith(fragment);
+}
+if (mode === 'chars') element.append(span('kit-sr', element.textContent.replace(/\s+/g, ' ').trim()));
+if (mode === 'lines') {
+const lines = [];
+let top = null;
+for (const child of [...element.childNodes]) {
+const probe = child.nodeType === 1 ? child : null;
+const at = probe ? probe.getBoundingClientRect().top : top;
+if (probe && (top === null || Math.abs(at - top) > 2)) { lines.push([]); top = at; }
+if (!lines.length) lines.push([]);
+lines.at(-1).push(child);
+}
+lines.forEach((nodes, i) => {
+const line = span('line'), inner = span('line__in');
+line.style.setProperty('--i', i);
+nodes[0].before(line);
+inner.append(...nodes);
+line.append(inner);
+});
+index = lines.length;
+widths.set(element, element.clientWidth);
+}
+element.style.setProperty('--n', index);
+};
+const pending = [];
+let busy = false;
+const drain = () => {
+if (busy) return;
+const element = pending.shift();
+if (!element) return;
+busy = true;
+setTimeout(() => { try { split(element); } catch (error) { console.error('[motion-kit] split failed', error); } busy = false; drain(); }, 0);
+};
+const near = new IntersectionObserver(entries => entries.forEach(entry => {
+if (!entry.isIntersecting) return;
+near.unobserve(entry.target);
+pending.push(entry.target);
+drain();
+}), { rootMargin: '100% 0px 100% 0px' });
+(document.fonts?.ready ?? Promise.resolve()).then(() => document.querySelectorAll('[data-8b-split]').forEach(element => near.observe(element)));
+kit.measure(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => {
+if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); }
+}));
+})();
+(() => {
+if (!window.motionKit.live) return;
+const sheet = new CSSStyleSheet();
+sheet.replaceSync('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
+document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+const watch = new IntersectionObserver(entries => entries.forEach(entry => entry.target.toggleAttribute('data-8b-off', !entry.isIntersecting)));
+const watched = new WeakSet();
+const scan = () => document.getAnimations().forEach(animation => {
+const element = animation.effect?.target;
+if (!element || watched.has(element) || animation.effect.getTiming().iterations !== Infinity || animation.timeline !== document.timeline) return;
+watched.add(element);
+watch.observe(element);
+});
+scan();
+addEventListener('load', scan);
+document.addEventListener('animationstart', scan, true);
+})();
+(() => {
+const kit = window.motionKit;
+kit.track = () => {};
+if (!kit.live) return;
+const named = { top: 0, center: 0.5, bottom: 1 };
+const point = text => text.trim().split(/\s+/).map(word => named[word] ?? parseFloat(word) / 100);
+kit.track = (element, start, end, fn) => {
+const [s0, v0] = point(start), [s1, v1] = point(end);
+let queued = false;
+const run = () => {
+queued = false;
+const box = element.getBoundingClientRect(), vh = innerHeight;
+const d0 = box.top + box.height * s0 - vh * v0, d1 = box.top + box.height * s1 - vh * v1;
+fn(d1 === d0 ? (d0 <= 0 ? 1 : 0) : Math.min(1, Math.max(0, -d0 / (d1 - d0))));
+};
+addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(run); } }, { passive: true });
+kit.measure(run);
+};
+})();
 
 
-  // compass ticks
-  const ticks = document.getElementById('ticks');
-  if(ticks){
-    const bearings = [50, 68, 85, 123, 32, 142];
-    let h = '';
-    bearings.forEach(deg=>{
-      const a = deg*Math.PI/180, r1 = 124, r2 = 148;
-      h += '<line data-a="'+deg+'" x1="'+(160+r1*Math.sin(a))+'" y1="'+(160-r1*Math.cos(a))+'" x2="'+(160+r2*Math.sin(a))+'" y2="'+(160-r2*Math.cos(a))+'" stroke="#087bd0" stroke-width="2.6"/>';
+(() => {
+  const arrows = [...document.querySelectorAll('.m-arrow')].filter(arrow => arrow.querySelector('.m-arrow__flow'));
+  if (!arrows.length || !('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => entry.target.toggleAttribute('data-idle', !entry.isIntersecting));
+  }, { rootMargin: '10% 0px' });
+  arrows.forEach(arrow => observer.observe(arrow));
+})();
+
+
+(() => {
+  const nav = document.getElementById('nav');
+  if (!nav) return;
+  let last = window.scrollY;
+  let run = 0;
+  const onScroll = () => {
+    const y = window.scrollY;
+    const delta = y - last;
+    last = y;
+    nav.toggleAttribute('data-scrolled', y > 8);
+    if (nav.hasAttribute('data-open') || delta === 0) return;
+    if ((delta > 0) !== (run > 0)) run = 0;
+    run += delta;
+    if (y < 90) nav.removeAttribute('data-hidden');
+    else if (run > 30) nav.setAttribute('data-hidden', '');
+    else if (run < -30) nav.removeAttribute('data-hidden');
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  nav.addEventListener('focusin', () => nav.removeAttribute('data-hidden'));
+
+  const button = nav.querySelector('.nav__menu');
+  const panel = document.getElementById('nav-menu');
+  const close = panel.querySelector('.nav__close');
+  const open = () => {
+    panel.hidden = false;
+    nav.setAttribute('data-open', '');
+    nav.removeAttribute('data-hidden');
+    button.setAttribute('aria-expanded', 'true');
+    window.motionKit?.wheel?.stop();
+    document.documentElement.style.overflow = 'hidden';
+    close.focus();
+  };
+  const shut = (returnFocus = true) => {
+    panel.hidden = true;
+    nav.removeAttribute('data-open');
+    button.setAttribute('aria-expanded', 'false');
+    document.documentElement.style.overflow = '';
+    window.motionKit?.wheel?.start();
+    if (returnFocus) button.focus();
+  };
+  button.addEventListener('click', open);
+  close.addEventListener('click', () => shut());
+  panel.addEventListener('click', event => { if (event.target.closest('a')) shut(false); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !panel.hidden) shut(); });
+})();
+
+
+motionKit.scene("signals", () => {
+  const make = (tag, attrs, ...children) => { const el = tag.startsWith('svg:') ? document.createElementNS('http://www.w3.org/2000/svg', tag.slice(4)) : document.createElement(tag); for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v); el.append(...children); return el; };
+  document.querySelector("#signals .signals__dial").append(...Array.from({ length: 6 }, (_, i) => make("span", { class: "signals__tick", style: `transform: rotate(${["-38","-24","-12","30","-56","46"][i]}deg)` })));
+  { const targets = ["#signals .signals__list > li:nth-of-type(1)", "#signals .signals__dial > span:nth-child(1)"].map(s => document.querySelector(s)); motionKit.track(document.querySelector("#signals .signals__list > li:nth-of-type(1)"), "0% 50%", "100% 50%", p => targets.forEach(t => t.classList.toggle("is-active", p > 0 && p < 1))); }
+  { const targets = ["#signals .signals__list > li:nth-of-type(2)", "#signals .signals__dial > span:nth-child(2)"].map(s => document.querySelector(s)); motionKit.track(document.querySelector("#signals .signals__list > li:nth-of-type(2)"), "0% 50%", "100% 50%", p => targets.forEach(t => t.classList.toggle("is-active", p > 0 && p < 1))); }
+  { const targets = ["#signals .signals__list > li:nth-of-type(3)", "#signals .signals__dial > span:nth-child(3)"].map(s => document.querySelector(s)); motionKit.track(document.querySelector("#signals .signals__list > li:nth-of-type(3)"), "0% 50%", "100% 50%", p => targets.forEach(t => t.classList.toggle("is-active", p > 0 && p < 1))); }
+  { const targets = ["#signals .signals__list > li:nth-of-type(4)", "#signals .signals__dial > span:nth-child(4)"].map(s => document.querySelector(s)); motionKit.track(document.querySelector("#signals .signals__list > li:nth-of-type(4)"), "0% 50%", "100% 50%", p => targets.forEach(t => t.classList.toggle("is-active", p > 0 && p < 1))); }
+  { const targets = ["#signals .signals__list > li:nth-of-type(5)", "#signals .signals__dial > span:nth-child(5)"].map(s => document.querySelector(s)); motionKit.track(document.querySelector("#signals .signals__list > li:nth-of-type(5)"), "0% 50%", "100% 50%", p => targets.forEach(t => t.classList.toggle("is-active", p > 0 && p < 1))); }
+  { const targets = ["#signals .signals__list > li:nth-of-type(6)", "#signals .signals__dial > span:nth-child(6)"].map(s => document.querySelector(s)); motionKit.track(document.querySelector("#signals .signals__list > li:nth-of-type(6)"), "0% 50%", "100% 50%", p => targets.forEach(t => t.classList.toggle("is-active", p > 0 && p < 1))); }
+});
+
+
+motionKit.scene("field", () => {
+  const section = document.getElementById("field");
+  const head = section.querySelector(".field__head");
+  const stage = section.querySelector(".field__stage");
+  const shards = [...section.querySelectorAll(".field__shard")];
+  motionKit.measure(() => {
+    motionKit.set(section, { "--field-stage-top": head.offsetTop + head.offsetHeight + parseFloat(getComputedStyle(head).marginBottom) + "px" });
+    const s = motionKit.box(stage);
+    shards.forEach(shard => {
+      const r = motionKit.box(shard);
+      motionKit.set(shard, { "--field-piece-x": (s.x + s.w / 2 - (r.x + r.w / 2)) * 0.92 + "px", "--field-piece-y": (s.y + s.h / 2 - (r.y + r.h / 2)) * 0.92 + "px" });
     });
-    ticks.innerHTML = '<line x1="14" y1="160" x2="306" y2="160" stroke="rgba(16,20,24,.25)" stroke-width="1"/>' + h;
-  }
-
-  // reveal on scroll (also triggers masked lines and from-to rows)
-  const io = new IntersectionObserver(es=> es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.12});
-  document.querySelectorAll('.reveal,.ft,.mask-wrap').forEach(el=> io.observe(el));
-  // hero masks rise on load
-  requestAnimationFrame(()=> document.querySelectorAll('.hero .mask, .page-hero .mask').forEach(m=> m.classList.add('in')));
-
-  // team line draw
-  const tw = document.getElementById('teamWrap');
-  if(tw){
-    const tio = new IntersectionObserver(es=> es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); tio.unobserve(e.target);} }), {threshold:.25});
-    tio.observe(tw);
-  }
-
-  // from-to rows: scroll-driven, row by row
-  const ftRows = [...document.querySelectorAll('.ft')];
-  if(ftRows.length){
-    const clamp01 = v => Math.max(0, Math.min(1, v));
-    function ftScrub(){
-      const vh = innerHeight;
-      ftRows.forEach(row=>{
-        const r = row.getBoundingClientRect();
-        const p = clamp01((vh * 0.74 - r.top) / (vh * 0.42));
-        row.style.setProperty('--strike', clamp01(p / 0.5).toFixed(3));
-        row.style.setProperty('--head', clamp01(p / 0.25).toFixed(3));
-        row.style.setProperty('--shaft', clamp01((p - 0.08) / 0.5).toFixed(3));
-        row.style.setProperty('--to', clamp01((p - 0.6) / 0.4).toFixed(3));
-      });
-    }
-    addEventListener('scroll', ftScrub, {passive:true});
-    addEventListener('resize', ftScrub);
-    ftScrub();
-  }
-  // pinned stage progress helper
-  function pinP(id){
-    const w = document.getElementById(id);
-    if(!w) return 0;
-    const r = w.getBoundingClientRect();
-    const total = w.offsetHeight - innerHeight;
-    return total > 0 ? Math.max(0, Math.min(1, -r.top / total)) : 0;
-  }
-  // service glyphs mirror compass bearings
-  (function(){
-    const bFromH = [40, 22, 5, -33, 58, -52];
-    document.querySelectorAll('.svc .glyph').forEach((g,i)=>{
-      g.style.transform = 'rotate(' + (45 - bFromH[i % bFromH.length]) + 'deg)';
-    });
-  })();
-  // services compass: stepped bearings, eased rotation
-  const rows = [...document.querySelectorAll('.svc')];
-  const needle = document.getElementById('needle');
-  if(rows.length && needle){
-    const cCount = document.getElementById('compassCount');
-    const cName = document.getElementById('compassName');
-    let activeIdx = -1, targetRot = 0, curRot = 0;
-    function setActive(i){
-      if(i === activeIdx) return;
-      activeIdx = i;
-      rows.forEach((r,j)=> r.classList.toggle('active', j===i));
-      if(cCount) cCount.textContent = '0' + (i+1) + ' / 0' + rows.length;
-      if(cName) cName.textContent = rows[i].dataset.name;
-    }
-    function onScroll(){
-      const list = document.getElementById('svcList');
-      const rect = list.getBoundingClientRect();
-      const vh = innerHeight;
-      // progress 0..1 as the list travels through the viewport centre band
-      const start = vh * 0.75, end = vh * 0.25;
-      const total = rect.height + (start - end);
-      let p = (start - rect.top) / total;
-      p = Math.max(0, Math.min(1, p));
-      const bearings = [50, 68, 85, 123, 32, 142];
-      let idx = 0;
-      rows.forEach((row,i)=>{ if(row.getBoundingClientRect().top <= innerHeight * 0.55) idx = i; });
-      targetRot = bearings[idx];
-      setActive(idx);
-    }
-    const tickEls = ticks ? [...ticks.querySelectorAll('line[data-a]')] : [];
-    (function loop(){
-      curRot += (targetRot - curRot) * 0.14;
-      needle.style.transform = 'rotate(' + curRot.toFixed(2) + 'deg)';
-      let bestT = null, bestD = 1e9;
-      tickEls.forEach(t=>{ const dd = Math.abs(+t.dataset.a - curRot); if(dd < bestD){ bestD = dd; bestT = t; } });
-      tickEls.forEach(t=>{
-        const a = +t.dataset.a * Math.PI/180;
-        if(t === bestT){
-          t.setAttribute('stroke', '#46ecff'); t.setAttribute('stroke-width', '4.5');
-          t.setAttribute('x1', 160 + 110*Math.sin(a)); t.setAttribute('y1', 160 - 110*Math.cos(a));
-        } else {
-          t.setAttribute('stroke', '#087bd0'); t.setAttribute('stroke-width', '2.6');
-          t.setAttribute('x1', 160 + 124*Math.sin(a)); t.setAttribute('y1', 160 - 124*Math.cos(a));
-        }
-      });
-      requestAnimationFrame(loop);
-    })();
-    addEventListener('scroll', onScroll, {passive:true});
-    addEventListener('resize', onScroll);
-    onScroll();
-  }
-
-  // collage spread: cards start piled toward centre, spread to place on scroll
-  const worksBox = document.querySelector('.works');
-  const workCards = [...document.querySelectorAll('.work')];
-  if(worksBox && workCards.length){
-    let offsets = [];
-    function measure(){
-      const br = worksBox.getBoundingClientRect();
-      const q = worksBox.querySelector('.quote-card');
-      let cx = br.left + br.width/2, cy = br.top + 300;
-      if(q){ const qr = q.getBoundingClientRect(); cx = qr.left + qr.width/2; cy = qr.top + qr.height/2; }
-      const sc = br.width / worksBox.offsetWidth || 1;
-      offsets = workCards.map(c=>{
-        if(c.classList.contains('quote-card') && c.querySelector('.qtext') && c.textContent.includes('Excellent work')) return { dx: 0, dy: 0 };
-        const r = c.getBoundingClientRect();
-        return { dx: (cx - (r.left + r.width/2)) * 0.9 / sc, dy: (cy - (r.top + r.height/2)) * 0.9 / sc };
-      });
-    }
-    function spread(){
-      const br = worksBox.getBoundingClientRect();
-      const vh = innerHeight;
-      let p = pinP('collagePin');
-      p = Math.max(0, Math.min(1, (p - 0.34) / 0.36));
-      const e = 1 - Math.pow(1 - p, 3);
-      p = e + Math.sin(p * Math.PI) * 0.04 * p;
-      workCards.forEach((c,i)=>{
-        if(c.dataset.tilting) return;
-        const o = offsets[i] || {dx:0, dy:0};
-        const rot = parseFloat(c.dataset.rot || 0);
-        c.style.transform = 'translate(' + ((1-p)*o.dx).toFixed(1) + 'px,' + ((1-p)*o.dy).toFixed(1) + 'px) rotate(' + (rot + (1-p)*(rot*2.2 + (i-4)*3.5)).toFixed(2) + 'deg)';
-      });
-    }
-    measure();
-    addEventListener('resize', ()=>{ measure(); spread(); });
-    addEventListener('scroll', spread, {passive:true});
-    spread();
-  }
-  // 3D tilt on portfolio cards + hero arrow parallax
-  document.querySelectorAll('.work').forEach(card=>{
-    card.addEventListener('mousemove', e=>{
-      card.dataset.tilting = '1';
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - .5;
-      const y = (e.clientY - r.top) / r.height - .5;
-      card.style.transform = 'rotate(var(--rot,0deg)) rotateY(' + (x*10).toFixed(2) + 'deg) rotateX(' + (-y*10).toFixed(2) + 'deg) translateY(-6px)';
-    });
-    card.addEventListener('mouseleave', ()=>{ delete card.dataset.tilting; });
   });
-  // hero arrow is static like the reference (no scroll parallax)
+});
 
-  // pricing strips: static reference pose, no scroll entrance (reference strips do not move)
-  const planEls = [...document.querySelectorAll('.plan')];
-  if(planEls.length){
-    const finals = [{x:0,r:.4},{x:0,r:.8},{x:0,r:-.9}];
-    function planScrub(){
-      const mobile = innerWidth <= 1000;
-      planEls.forEach((pl,i)=>{
-        const f = finals[i % finals.length];
-        const rot = mobile ? 0 : f.r;
-        pl.style.transform = 'rotate(' + rot.toFixed(2) + 'deg)';
-        pl.style.opacity = '1';
-      });
-    }
-    addEventListener('scroll', planScrub, {passive:true});
-    addEventListener('resize', planScrub);
-    planScrub();
-  }
-  // team: whole row translates left, scroll-scrubbed (reference behavior)
-  const teamRow = document.getElementById('teamRow');
-  const teamWrapEl = document.getElementById('teamWrap');
-  if(teamRow && teamWrapEl){
-    function teamScrub(){
-      const vh = innerHeight;
-      const r = teamWrapEl.getBoundingClientRect();
-      const travel = Math.max(0, teamRow.scrollWidth - teamWrapEl.clientWidth);
-      let p = Math.max(0, Math.min(1, (pinP('teamPin') - 0.10) / 0.85));
-      p = p * p * (3 - 2 * p);
-      teamRow.style.transform = 'translateX(' + (-p * travel).toFixed(1) + 'px)';
-    }
-    addEventListener('scroll', teamScrub, {passive:true});
-    addEventListener('resize', teamScrub);
-    teamScrub();
-  }
-  // how we work arrow: broken fragments join with scroll
-  const frags = [...document.querySelectorAll('.frag')];
-  if(frags.length){
-    const cover = document.querySelector('.diag') || document.querySelector('.cover');
-    function fragScrub(){
-      const vh = innerHeight;
-      const r = cover.getBoundingClientRect();
-      let p = Math.max(0, Math.min(1, (pinP('processPin') - 0.12) / 0.6));
-      p = 1 - Math.pow(1 - p, 3);
-      frags.forEach(f=>{
-        const dx = +f.dataset.dx, dy = +f.dataset.dy, rot = +f.dataset.r;
-        f.setAttribute('transform', 'translate(' + (dx * (1-p)).toFixed(1) + ' ' + (dy * (1-p)).toFixed(1) + ') rotate(' + (rot * (1-p)).toFixed(2) + ' 100 100)');
-      });
-    }
-    addEventListener('scroll', fragScrub, {passive:true});
-    addEventListener('resize', fragScrub);
-    fragScrub();
-  }
-  // contact arrow band: scroll-scrubbed draw
-  const band = document.getElementById('arrowBand');
-  if(band){
-    const shaft = document.getElementById('bandShaft');
-    const head = document.getElementById('bandHead');
-    function bandScrub(){
-      const vh = innerHeight;
-      const r = band.getBoundingClientRect();
-      const p = Math.max(0, Math.min(1, (pinP('bandPin') - 0.1) / 0.65));
-      const w = band.clientWidth;
-      const drawn = Math.max(46, p * (w - 52));
-      shaft.style.width = drawn.toFixed(1) + 'px';
-      head.style.left = (drawn - 26).toFixed(1) + 'px';
-    }
-    addEventListener('scroll', bandScrub, {passive:true});
-    addEventListener('resize', bandScrub);
-    bandScrub();
-  }
-  // faq accordion
-  document.querySelectorAll('.faq button').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      const faq = btn.parentElement, ans = faq.querySelector('.ans'), open = faq.classList.contains('open');
-      if(open){ faq.classList.remove('open'); ans.style.maxHeight = '0px'; }
-      else { faq.classList.add('open'); ans.style.maxHeight = ans.scrollHeight + 'px'; }
+
+motionKit.scene("voices", () => {
+  const section = document.getElementById("voices");
+  const pin = section.querySelector(".voices__pin");
+  const track = section.querySelector(".voices__track");
+  const cards = [...section.querySelectorAll(".voices__card")];
+  motionKit.measure(() => {
+    const style = getComputedStyle(pin);
+    const inner = pin.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    motionKit.set(section, { "--voices-travel": Math.max(0, track.scrollWidth - inner) + "px" });
+    const view = document.documentElement.clientWidth;
+    cards.forEach(card => {
+      const box = motionKit.box(card);
+      const start = box.x - view, end = box.x + box.w - view * 0.97;
+      const passed = Math.min(1, Math.max(0, -start / (end - start)));
+      motionKit.set(card, { "--voices-tint-start": start + "px", "--voices-tint-end": end + "px", "--voices-tint-hold": 30 * (1 - passed) ** 3 + "%" });
     });
   });
+});
 
-  // contact form to WhatsApp
-  const form = document.getElementById('quoteForm');
-  if(form){
-    form.addEventListener('submit', e=>{
-      e.preventDefault();
-      const val = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
-      const name = val('fName'), email = val('fEmail'), service = val('fService'), msg = val('fMsg') || val('fBuild');
-      let text = 'Assalamualaikum bhai, mera naam ' + name + ' hai.';
-      if(service) text += ' Mujhe ' + service + ' ke liye free quote chahiye.';
-      else text += ' Mujhe website ke liye free quote chahiye.';
-      if(email) text += '\nEmail: ' + email;
-      if(msg) text += '\n\nProject details: ' + msg;
-      window.open('https://wa.me/923185802098?text=' + encodeURIComponent(text), '_blank');
-    });
-  }
-  // process lead form to WhatsApp
+(() => {
+  const wa = 'https://wa.me/923185802098?text=';
   const lead = document.getElementById('leadForm');
-  if(lead){
-    lead.addEventListener('submit', e=>{
-      e.preventDefault();
-      const email = document.getElementById('leadEmail').value.trim();
-      const need = document.getElementById('leadNeed').value;
-      const text = 'Assalamualaikum bhai, mujhe ' + need + ' ke liye free quote chahiye.\nMera email: ' + email;
-      window.open('https://wa.me/923185802098?text=' + encodeURIComponent(text), '_blank');
-    });
-  }
+  if (lead) lead.addEventListener('submit', e => {
+    e.preventDefault();
+    const email = document.getElementById('leadEmail'), need = document.getElementById('leadNeed'), st = lead.querySelector('.report__status');
+    if (!email.value.trim() || !email.checkValidity()) { st.textContent = st.dataset.error; email.setAttribute('aria-invalid','true'); email.focus(); return; }
+    email.removeAttribute('aria-invalid'); st.textContent = st.dataset.ok;
+    window.open(wa + encodeURIComponent('Assalamualaikum bhai, mujhe free quotation chahiye.\nEmail: ' + email.value.trim() + '\nZaroorat: ' + need.value), '_blank');
+    lead.reset();
+  });
+  const qf = document.getElementById('quoteForm');
+  if (qf) qf.addEventListener('submit', e => {
+    e.preventDefault();
+    const n = document.getElementById('fName'), em = document.getElementById('fEmail'), b = document.getElementById('fBuild'), st = qf.querySelector('.contact__status');
+    if (!n.value.trim() || !em.value.trim() || !em.checkValidity() || !b.value.trim()) { st.textContent = st.dataset.error; return; }
+    st.textContent = st.dataset.ok;
+    window.open(wa + encodeURIComponent('Assalamualaikum bhai, mujhe free quotation chahiye.\nNaam: ' + n.value.trim() + '\nEmail: ' + em.value.trim() + '\nProject: ' + b.value.trim()), '_blank');
+    qf.reset();
+  });
+  const y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
 })();

@@ -1,0 +1,53 @@
+
+/* ===== ABIZ adaptations on the reference system ===== */
+.nav__logo{display:inline-flex;align-items:center;gap:10px}
+.nav__logo img{width:34px;height:34px;object-fit:contain}
+.nav__panel .m-logo{display:inline-flex;align-items:center;gap:10px}
+.nav__panel .m-logo img{width:34px;height:34px;object-fit:contain}
+.signals__points{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}
+.signals__points li{font-size:14px;color:var(--color-9);padding-left:16px;position:relative}
+.signals__points li::before{content:"✓";position:absolute;left:0;color:var(--color-3);font-weight:700}
+.field__shard:nth-child(6){grid-column:7/11;grid-row:5/7}
+.field__stat{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-9)}
+.field__cta{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-3);text-decoration:none;font-weight:700}
+.work-shard{background:linear-gradient(140deg,#0a2a4d,#087bd0 70%,#46ecff 140%);display:grid;align-content:start;padding:16px;color:#fff;min-height:0}
+.work-shard .dots{display:flex;gap:6px}
+.work-shard .dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.75)}
+.work-shard .dom{font-family:var(--font-1);font-size:clamp(15px,1.6vw,22px);margin-top:12px;word-break:break-all}
+.field__meta{font-size:12.5px;color:var(--color-9);margin-top:6px;max-width:34ch}
+.field__meta b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-3);margin-bottom:3px}
+.sessions__sheet{background:linear-gradient(150deg,#050b16 0%,#07305c 55%,#087bd0 130%)}
+#sessions .sessions__head h2,#sessions .sessions__lead{color:#fff}
+#sessions .sessions__lead{color:rgba(255,255,255,.85)}
+.plan__price{font-family:var(--font-1);font-size:clamp(30px,3vw,44px);white-space:nowrap}
+.plan__price small{font-family:var(--font-2);font-size:13px;color:var(--color-9)}
+.plan__feats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:3px 18px}
+.plan__feats li{font-size:13.5px;color:var(--color-9);padding-left:15px;position:relative}
+.plan__feats li::before{content:"✓";position:absolute;left:0;color:var(--color-3);font-weight:700}
+.plan__note{position:relative;z-index:1;color:rgba(255,255,255,.85);margin-top:26px;font-size:15px}
+.voices__photo{display:grid;place-items:center;background:linear-gradient(140deg,#0a2a4d,#087bd0 75%,#46ecff 150%);aspect-ratio:4/5}
+.voices__photo span{font-family:var(--font-1);font-size:64px;color:#fff}
+.report__chapter .report__desc{display:block;font-size:13.5px;color:var(--color-9);margin-top:3px}
+.report__logo{display:inline-flex;align-items:center;gap:10px}
+.report__logo img{width:30px;height:30px;object-fit:contain}
+#reviews{padding:14svh var(--space-1) 12svh}
+.reviews__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:6svh}
+.review-card{background:var(--color-10);padding:26px 24px;clip-path:polygon(0 3%,2% 0,99% 2%,100% 97%,97% 100%,1% 98%)}
+.review-card .stars{color:var(--color-3);letter-spacing:3px;font-size:15px}
+.review-card p{font-family:var(--font-1);font-size:18px;line-height:1.45;margin:12px 0}
+.review-card .who{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-9)}
+.reviews__strip{margin-top:26px;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-9)}
+.wa-float{position:fixed;right:20px;bottom:20px;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;z-index:90;box-shadow:0 14px 30px -10px rgba(0,0,0,.45)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+.contact__socials{display:flex;gap:18px;margin-top:14px}
+@media (max-width:960px){.reviews__grid{grid-template-columns:1fr}.plan__feats{grid-template-columns:1fr}}
+@media (max-width:760px){
+.field__shard:nth-child(6){grid-column:1/-1;grid-row:5}
+.field__shard:nth-child(6) .work-shard{min-height:120px}
+}
+.work-shard{min-height:132px}
+.field__piece{grid-template-rows:minmax(132px,1fr) auto auto}
+.field__meta{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sessions__strip{grid-template-columns:minmax(170px,.6fr) minmax(170px,.75fr) minmax(0,1.7fr) auto}
+.voices__photo>span:first-child{position:relative;z-index:2;color:#fff}
+@media (max-width:960px){.sessions__strip{grid-template-columns:minmax(0,1fr)}}

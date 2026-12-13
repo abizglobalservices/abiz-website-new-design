@@ -49,7 +49,7 @@
       const vh = innerHeight;
       ftRows.forEach(row=>{
         const r = row.getBoundingClientRect();
-        const p = clamp01((vh * 0.82 - r.top) / (vh * 0.42));
+        const p = clamp01((vh * 0.74 - r.top) / (vh * 0.42));
         row.style.setProperty('--strike', clamp01(p / 0.5).toFixed(3));
         row.style.setProperty('--head', clamp01(p / 0.25).toFixed(3));
         row.style.setProperty('--shaft', clamp01((p - 0.08) / 0.5).toFixed(3));
@@ -148,7 +148,7 @@
       const br = worksBox.getBoundingClientRect();
       const vh = innerHeight;
       let p = pinP('collagePin');
-      p = Math.max(0, Math.min(1, (p - 0.28) / 0.42));
+      p = Math.max(0, Math.min(1, (p - 0.34) / 0.36));
       const e = 1 - Math.pow(1 - p, 3);
       p = e + Math.sin(p * Math.PI) * 0.04 * p;
       workCards.forEach((c,i)=>{
@@ -174,29 +174,19 @@
     });
     card.addEventListener('mouseleave', ()=>{ delete card.dataset.tilting; });
   });
-  const heroArr = document.querySelector('.hero-arrow .arr-wrap');
-  if(heroArr){
-    addEventListener('scroll', ()=>{
-      const y = Math.min(scrollY, 700);
-      heroArr.style.translate = '0 ' + (y * 0.12) + 'px';
-    }, {passive:true});
-  }
+  // hero arrow is static like the reference (no scroll parallax)
 
-  // pricing strips: gentle entrance settle into static reference pose
+  // pricing strips: static reference pose, no scroll entrance (reference strips do not move)
   const planEls = [...document.querySelectorAll('.plan')];
   if(planEls.length){
     const finals = [{x:0,r:.4},{x:0,r:.8},{x:0,r:-.9}];
     function planScrub(){
-      const vh = innerHeight;
       const mobile = innerWidth <= 1000;
       planEls.forEach((pl,i)=>{
-        const r = pl.getBoundingClientRect();
-        let p = Math.max(0, Math.min(1, (vh * 0.95 - r.top) / (vh * 0.32)));
-        p = 1 - Math.pow(1 - p, 3);
         const f = finals[i % finals.length];
-        const rot = mobile ? 0 : f.r + (1 - p) * 1.4;
-        pl.style.transform = 'translateY(' + ((1 - p) * 26).toFixed(1) + 'px) rotate(' + rot.toFixed(2) + 'deg)';
-        pl.style.opacity = (0.75 + p * 0.25).toFixed(3);
+        const rot = mobile ? 0 : f.r;
+        pl.style.transform = 'rotate(' + rot.toFixed(2) + 'deg)';
+        pl.style.opacity = '1';
       });
     }
     addEventListener('scroll', planScrub, {passive:true});
@@ -211,7 +201,7 @@
       const vh = innerHeight;
       const r = teamWrapEl.getBoundingClientRect();
       const travel = Math.max(0, teamRow.scrollWidth - teamWrapEl.clientWidth);
-      let p = Math.max(0, Math.min(1, (pinP('teamPin') - 0.04) / 0.9));
+      let p = Math.max(0, Math.min(1, (pinP('teamPin') - 0.10) / 0.85));
       p = p * p * (3 - 2 * p);
       teamRow.style.transform = 'translateX(' + (-p * travel).toFixed(1) + 'px)';
     }

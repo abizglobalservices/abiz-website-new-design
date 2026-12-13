@@ -51,3 +51,36 @@
 .sessions__strip{grid-template-columns:minmax(170px,.6fr) minmax(170px,.75fr) minmax(0,1.7fr) auto}
 .voices__photo>span:first-child{position:relative;z-index:2;color:#fff}
 @media (max-width:960px){.sessions__strip{grid-template-columns:minmax(0,1fr)}}
+
+/* ---- static subpages: theme design, no animation, final states ---- */
+.static-page *, .static-page *::before, .static-page *::after { animation: none !important; transition: none !important; }
+.static-page .nav { transform: none !important; }
+.static-page [data-8b-motion], .static-page [data-8b-motion] * { opacity: 1 !important; clip-path: none !important; transform: none !important; }
+.static-page .m-rule { transform: none !important; opacity: 1 !important; }
+.static-page .thesis__body > * { opacity: 1 !important; transform: none !important; }
+.static-page .thesis__arrow { opacity: 1 !important; transform: translate(-50%, -50%) rotate(90deg) !important; }
+.static-page .signals__stage { position: static !important; }
+.static-page .signals__arrow { transform: rotate(-24deg) !important; }
+.static-page .signals__item .signals__name { color: var(--color-2) !important; }
+.static-page .signals__glyph { transform: none !important; }
+.static-page .shifts__tape { transform: rotate(-2.2deg) scaleX(1) !important; }
+.static-page .shifts__arrow { transform: none !important; opacity: 1 !important; }
+.static-page .shifts__to { opacity: 1 !important; transform: none !important; }
+.static-page .field { min-height: auto !important; }
+.static-page .field__stage { position: static !important; height: auto !important; }
+.static-page .field__shard, .static-page .field__lift, .static-page .field__piece { transform: none !important; opacity: 1 !important; }
+.static-page .sessions__sheet { transform: none !important; }
+.static-page .sessions__strip { transform: none !important; opacity: 1 !important; }
+.static-page .voices__pin { position: static !important; }
+.static-page .voices::after { display: none !important; }
+.static-page .voices__track { transform: none !important; }
+.static-page .voices__list { flex-wrap: wrap !important; }
+.static-page .voices__card { transform: none !important; opacity: 1 !important; }
+.static-page .report__arrow .m-arrow__part, .static-page .report__bit { transform: none !important; opacity: 1 !important; }
+.static-page .contact__arrow .m-arrow__shaft { transform: scaleX(1) !important; }
+.static-page .contact__arrow .m-arrow__part { transform: none !important; opacity: 1 !important; }
+.static-page .contact__bit { display: none !important; }
+.static-page .faq__icon { transform: none !important; }
+.static-page details[open] .faq__icon { transform: rotate(180deg) !important; }
+
+.report__cover-logo img { height: 1.05em; width: auto; vertical-align: -0.12em; margin-right: .3em; }
